@@ -3,24 +3,25 @@
 ### AI-Powered Data Preparation & Quality Platform
 
 <p align="left">
+  <a href="https://datarefine-5llz.onrender.com/"><img src="https://img.shields.io/badge/Live%20Demo-Render-46E3B7?logo=render&logoColor=white" alt="Live Demo"></a>
   <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" alt="Python">
   <img src="https://img.shields.io/badge/Pandas-Data%20Processing-150458?logo=pandas" alt="Pandas">
   <img src="https://img.shields.io/badge/FastAPI-REST%20API%20%26%20Web%20Studio-009688?logo=fastapi" alt="FastAPI">
   <img src="https://img.shields.io/badge/Docker-Production%20Ready-2496ED?logo=docker" alt="Docker">
   <img src="https://img.shields.io/badge/LLM-Gemini%20%7C%20OpenAI%20%7C%20Claude%20%7C%20Ollama-purple" alt="LLM Providers">
   <img src="https://img.shields.io/badge/Pydantic%20v2-Schema%20Validation-E92063" alt="Pydantic">
-  <img src="https://img.shields.io/badge/Pytest-186%20Passed-0A9EDC?logo=pytest" alt="Pytest">
+  <img src="https://img.shields.io/badge/Pytest-351%20Passed-0A9EDC?logo=pytest" alt="Pytest">
   <img src="https://img.shields.io/badge/DataRefine-Clustering%20%7C%20Facets%20%7C%20Expressions-teal" alt="DataRefine Studio">
   <img src="https://img.shields.io/badge/Status-Production%20Ready-success" alt="Status">
 </p>
 
 **DataRefine is an industrial-strength data preparation and quality platform, built natively in Python. It combines advanced dataset profiling, clustering, multi-column faceting, secure AST-sandboxed transformations, and reference entity reconciliation with privacy-preserving AI planning (Google Gemini, OpenAI, Anthropic Claude, or local Ollama) and a strictly deterministic, human-approved execution engine with step-by-step undo, complete rollback, and benchmarked quality evaluation.**
 
-Rather than letting an LLM execute arbitrary code or write directly to your database, AI Data Cleaner enforces a strict separation of concerns:
+Rather than letting an LLM execute arbitrary code or write directly to your database, DataRefine enforces a strict separation of concerns:
 
 **Profile → Privacy Filter → AI Plan → Schema Validation & Retry → Safety Guardrails → User Approval → Checkpointed Execution & Rollback → Validation & Evaluation → Audit Report**
 
-[View Source Code](https://github.com/Ok-Sanjeev/ai-data-cleaner) · [Report an Issue](https://github.com/Ok-Sanjeev/ai-data-cleaner/issues)
+[🚀 Live Demo](https://datarefine-5llz.onrender.com/) · [View Source Code](https://github.com/Ok-Sanjeev/datarefine) · [Report an Issue](https://github.com/Ok-Sanjeev/datarefine/issues)
 
 ---
 
@@ -30,7 +31,7 @@ Real-world datasets frequently suffer from missing values, duplicate records, mi
 
 Cleaning these datasets manually is tedious and non-reproducible. Conversely, blindly feeding entire CSVs into an LLM compromises privacy, risks silent hallucinations, and can corrupt domain-specific terms (such as converting `"AWS"`, `"SQL"`, or proper company names into lower/title case).
 
-**AI Data Cleaner solves this with a multi-layered, privacy-preserving architecture:**
+**DataRefine solves this with a multi-layered, privacy-preserving architecture:**
 
 1. **Local Profiling**: Sniffs delimiters, detects encoding, identifies column data types, calculates IQR outlier statistics, flags inconsistent casing, whitespace, and semantic types (URLs, emails, phone numbers, identifiers, dates).
 2. **Zero Raw-Data Leakage**: Strips all cell values, row samples, and category frequencies before sending metadata to Google Gemini.
@@ -209,7 +210,7 @@ The cleaning engine features a comprehensive registry of **52 deterministic oper
 
 ## 👤 Interactive Approval Gate
 
-AI Data Cleaner never modifies data without user consent. Every recommendation is displayed with its action type, target column, parameters, and evidence-based reasoning:
+DataRefine never modifies data without user consent. Every recommendation is displayed with its action type, target column, parameters, and evidence-based reasoning:
 
 ```text
 Proposed cleaning plan:
@@ -239,7 +240,7 @@ Selections are parsed robustly: case-insensitive, punctuation-tolerant (`A, C`, 
 
 ## ⏪ Step-by-Step Undo & Rollback Engine
 
-Real-world data cleaning workflows frequently require stepping back when an automated transformation introduces unintended side effects. AI Data Cleaner features a transactional **`CleaningSession`** engine (`session.py`) with per-action checkpointing:
+Real-world data cleaning workflows frequently require stepping back when an automated transformation introduces unintended side effects. DataRefine features a transactional **`CleaningSession`** engine (`session.py`) with per-action checkpointing:
 
 1. **State Checkpointing**: Before and after every approved action executes, an isolated snapshot of the DataFrame is saved along with full action metadata (step number, action name, target column, parameter payload, execution timestamp, and row/column counts).
 2. **Interactive Review Gate**: In interactive mode, once actions complete, the user is presented with the complete step history and an interactive prompt:
@@ -265,7 +266,7 @@ Real-world data cleaning workflows frequently require stepping back when an auto
 
 ## 🎯 Cleaning Quality Evaluation & Benchmark
 
-Pipeline testing proves that transformations run without errors, but does not prove that the data is *correctly* cleaned. AI Data Cleaner includes a dedicated **`evaluator.py`** module and gold-standard ground truth benchmark to objectively score cleaning accuracy.
+Pipeline testing proves that transformations run without errors, but does not prove that the data is *correctly* cleaned. DataRefine includes a dedicated **`evaluator.py`** module and gold-standard ground truth benchmark to objectively score cleaning accuracy:
 
 ### Benchmark Dataset (`data/benchmark/`)
 - **`dirty_sample.csv`** (11 rows): Contains synthetic dirty customer records featuring exact duplicate records, leading/trailing whitespace, inconsistent text casing (`"NEW YORK"`, `"chicago"`), unparsed dates (`"2023/05/14"`, `"12-01-2022"`), currency symbols and commas (`"$50,000"`, `"65,000"`), boolean strings (`"yes"`, `"false"`, `"Y"`), invalid placeholder tokens (`"N/A"`, `"-999"`), and missing numeric fields.
@@ -372,7 +373,7 @@ The `cleaning_report.json` explicitly documents both resolved transformations an
 
 ## 🌐 Provider-Agnostic LLM Layer
 
-AI Data Cleaner is completely decoupled from any single LLM vendor. Through the unified **`llm_providers.py`** abstraction, you can choose the planning engine that best fits your security, cost, or compliance constraints:
+DataRefine is completely decoupled from any single LLM vendor. Through the unified **`llm_providers.py`** abstraction, you can choose the planning engine that best fits your security, cost, or compliance constraints:
 
 | Provider | Backend | Best For | Configuration |
 |---|---|---|---|
@@ -403,7 +404,7 @@ python .\planner.py .\data\test_customers.csv --provider openai --model llama-3.
 
 ## 🖥️ Interactive Web UI & FastAPI Service
 
-In addition to the interactive terminal CLI, AI Data Cleaner includes a modern, responsive web application and full REST API powered by **FastAPI** (`server.py`).
+In addition to the interactive terminal CLI, DataRefine includes a modern, responsive web application and full REST API powered by **FastAPI** (`server.py`).
 
 ### Launching the Dashboard
 
@@ -433,7 +434,7 @@ Open your browser to: **`http://127.0.0.1:8000`**
 
 ## 🚀 Production Cloud Deployment
 
-Deploy AI Data Cleaner in seconds using any major cloud platform or container orchestrator:
+Deploy DataRefine in seconds using any major cloud platform or container orchestrator:
 
 ### 🐳 1. Docker & Docker Compose
 ```bash
@@ -444,13 +445,16 @@ docker compose up -d --build
 ```
 
 ### 🟣 2. Render.com (1-Click Blueprint)
-1. Fork or push to your GitHub repo.
+
+> 🌐 **Live Production Deployment:** [https://datarefine-5llz.onrender.com/](https://datarefine-5llz.onrender.com/)
+
+1. Fork or push to your GitHub repo (`Ok-Sanjeev/datarefine`).
 2. In Render, select **New + > Blueprint** and choose the repository.
 3. Render automatically reads `render.yaml` and deploys with free HTTPS.
 
 ### 🚂 3. Railway.app
 1. In Railway, click **New Project > Deploy from GitHub repo**.
-2. Select `ai-data-cleaner` — Railway automatically detects `railway.json` and `Dockerfile`.
+2. Select `datarefine` — Railway automatically detects `railway.json` and `Dockerfile`.
 3. Set your optional `GEMINI_API_KEY` under Variables and deploy!
 
 ### 🤗 4. Hugging Face Spaces
@@ -463,7 +467,7 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed configuration, environment varia
 ## 📁 Project Structure
 
 ```text
-ai-data-cleaner/
+datarefine/
 │
 ├── actions.py                     # Deterministic execution functions (vectorized)
 ├── ai_privacy.py                  # Profile sanitization, token mapping, & PII checks
@@ -538,8 +542,8 @@ ai-data-cleaner/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Ok-Sanjeev/ai-data-cleaner.git
-cd ai-data-cleaner
+git clone https://github.com/Ok-Sanjeev/datarefine.git
+cd datarefine
 ```
 
 ### 2. Create and activate a virtual environment
@@ -677,7 +681,8 @@ DataRefine incorporates core algorithmic principles for text clustering, facetin
 Focused on data quality engineering, agentic AI pipelines, and reliable Python automation.
 
 - **GitHub:** [@Ok-Sanjeev](https://github.com/Ok-Sanjeev)
-- **Repository:** [ai-data-cleaner](https://github.com/Ok-Sanjeev/ai-data-cleaner)
+- **Repository:** [datarefine](https://github.com/Ok-Sanjeev/datarefine)
+- **Live Demo:** [https://datarefine-5llz.onrender.com/](https://datarefine-5llz.onrender.com/)
 
 ---
 

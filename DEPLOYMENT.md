@@ -1,6 +1,6 @@
-# 🚀 AI Data Cleaner - Deployment Guide
+# 🚀 DataRefine - Deployment Guide
 
-This guide explains how to deploy the AI Data Cleaner API and Interactive Dashboard to production environments using **Docker**, **Render**, **Railway**, **Hugging Face Spaces**, or **Cloud Virtual Machines (AWS / GCP / DigitalOcean)**.
+This guide explains how to deploy the DataRefine API and Interactive Dashboard to production environments using **Docker**, **Render**, **Railway**, **Hugging Face Spaces**, or **Cloud Virtual Machines (AWS / GCP / DigitalOcean)**.
 
 ---
 
@@ -30,8 +30,8 @@ This guide explains how to deploy the AI Data Cleaner API and Interactive Dashbo
 ### Using Docker Compose
 1. Clone the repository and navigate to the project directory:
    ```bash
-   git clone https://github.com/Ok-Sanjeev/ai-data-cleaner.git
-   cd ai-data-cleaner
+   git clone https://github.com/Ok-Sanjeev/datarefine.git
+   cd datarefine
    ```
 2. (Optional) Set your API keys in `.env` or environment:
    ```bash
@@ -47,21 +47,23 @@ This guide explains how to deploy the AI Data Cleaner API and Interactive Dashbo
 ### Using Standalone Docker
 ```bash
 # Build the Docker image
-docker build -t ai-data-cleaner .
+docker build -t datarefine .
 
 # Run the container
 docker run -d -p 8000:8000 \
   -e GEMINI_API_KEY="your-key" \
   -v $(pwd)/data:/app/data \
   -v $(pwd)/runs:/app/runs \
-  --name ai-cleaner ai-data-cleaner
+  --name datarefine-app datarefine
 ```
 
 ---
 
 ## 🟣 Option 2: 1-Click Deploy on Render.com
 
-1. Fork or push this repository to your GitHub account.
+> 🌐 **Live Production Deployment:** [https://datarefine-5llz.onrender.com/](https://datarefine-5llz.onrender.com/)
+
+1. Fork or push this repository to your GitHub account (`Ok-Sanjeev/datarefine`).
 2. Sign in to [Render.com](https://render.com) and click **New + > Blueprint**.
 3. Select your repository. Render will automatically detect `render.yaml`.
 4. Add your `GEMINI_API_KEY` in the Environment Variables section.
@@ -73,9 +75,9 @@ docker run -d -p 8000:8000 \
 
 1. Sign in to [Railway.app](https://railway.app).
 2. Click **New Project > Deploy from GitHub repo**.
-3. Select `ai-data-cleaner`. Railway detects `railway.json` and `Dockerfile`.
+3. Select `datarefine`. Railway detects `railway.json` and `Dockerfile`.
 4. Under **Variables**, add `GEMINI_API_KEY` (and optional `OPENAI_API_KEY`).
-5. Click **Deploy**. Railway provisions a live public domain (e.g. `https://ai-data-cleaner-production.up.railway.app`).
+5. Click **Deploy**. Railway provisions a live public domain (e.g. `https://datarefine-production.up.railway.app`).
 
 ---
 
@@ -93,8 +95,8 @@ docker run -d -p 8000:8000 \
 
 1. Connect to your server and clone:
    ```bash
-   git clone https://github.com/Ok-Sanjeev/ai-data-cleaner.git /opt/ai-data-cleaner
-   cd /opt/ai-data-cleaner
+   git clone https://github.com/Ok-Sanjeev/datarefine.git /opt/datarefine
+   cd /opt/datarefine
    ```
 2. Setup Python virtual environment:
    ```bash
@@ -103,16 +105,16 @@ docker run -d -p 8000:8000 \
    pip install --upgrade pip
    pip install -r requirements.txt
    ```
-3. Create a systemd service (`/etc/systemd/system/aicleaner.service`):
+3. Create a systemd service (`/etc/systemd/system/datarefine.service`):
    ```ini
    [Unit]
-   Description=AI Data Cleaner Service
+   Description=DataRefine Service
    After=network.target
 
    [Service]
    User=ubuntu
-   WorkingDirectory=/opt/ai-data-cleaner
-   ExecStart=/opt/ai-data-cleaner/venv/bin/python server.py --host 0.0.0.0 --port 8000
+   WorkingDirectory=/opt/datarefine
+   ExecStart=/opt/datarefine/venv/bin/python server.py --host 0.0.0.0 --port 8000
    Restart=always
    Environment=PORT=8000
    Environment=GEMINI_API_KEY=your-api-key
@@ -123,8 +125,8 @@ docker run -d -p 8000:8000 \
 4. Start and enable service:
    ```bash
    sudo systemctl daemon-reload
-   sudo systemctl enable aicleaner
-   sudo systemctl start aicleaner
+   sudo systemctl enable datarefine
+   sudo systemctl start datarefine
    ```
 
 ---
