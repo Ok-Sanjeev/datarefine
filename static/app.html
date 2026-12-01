@@ -125,66 +125,68 @@
       </div>
 
       <!-- Action & Meta Bar -->
-      <div class="flex items-center space-x-1 sm:space-x-2.5 shrink-0 min-w-0">
+      <div class="flex items-center space-x-2 sm:space-x-3 shrink-0 min-w-0">
         
-        <!-- Active Session Badge (Dynamic) -->
-        <div id="session-badge" class="hidden xl:flex items-center space-x-1.5 text-xs font-mono text-[#a1a1a6] bg-surface-elevated px-2.5 py-1 rounded-md border border-surface-border shrink-0 tabular-nums">
+        <!-- Active Session Status -->
+        <div id="session-badge" class="hidden xl:flex items-center space-x-1.5 text-xs font-mono text-[#85858b] shrink-0 tabular-nums">
           <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span>
-          <span>Session:</span>
-          <span id="current-session-id" class="text-[#ededed] font-medium truncate max-w-[120px]">-</span>
+          <span>Session</span>
+          <span id="current-session-id" class="text-[#ededed] font-medium truncate max-w-[110px]">-</span>
         </div>
 
-        <!-- Demo Mode Badge for Unauthenticated Visitors -->
-        <div id="demo-mode-badge" onclick="openAuthModal('login')" class="flex items-center space-x-1.5 text-xs font-mono text-[#eab308] bg-[#eab308]/10 border border-[#eab308]/25 px-2 sm:px-2.5 py-1 rounded-md cursor-pointer hover:bg-[#eab308]/15 transition-colors shrink-0" title="You are in Guest Demo Mode (10MB limit). Click to sign in or register for persistent sessions and 50MB uploads.">
+        <!-- Demo Mode Indicator -->
+        <div id="demo-mode-badge" onclick="openAuthModal('login')" class="flex items-center space-x-1.5 text-xs font-mono text-[#a1a1a6] hover:text-[#ededed] px-2 py-1 rounded-md cursor-pointer transition-colors shrink-0" title="You are in Guest Demo Mode (10MB limit). Click to sign in or register for persistent sessions and 50MB uploads.">
           <span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span>
-          <span>Demo Mode</span>
-          <span class="hidden xl:inline text-xs text-[#eab308]/80">(10MB limit)</span>
+          <span>Demo</span>
+          <span class="hidden xl:inline text-[#85858b]">(10MB)</span>
         </div>
+
+        <span class="h-4 w-px bg-[rgba(237,237,237,0.08)] hidden sm:inline-block"></span>
 
         <!-- Quick Tour Onboarding Button -->
-        <button id="btn-quick-tour" onclick="openOnboardingModal()" class="px-2 sm:px-2.5 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] bg-surface-elevated hover:bg-[#2b2b2e] transition-colors border border-surface-border flex items-center space-x-1.5 shrink-0" title="Interactive Quick Tour: How DataRefine Works">
+        <button id="btn-quick-tour" onclick="openOnboardingModal()" class="px-2 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-elevated transition-colors flex items-center space-x-1.5 shrink-0" title="Interactive Quick Tour: How DataRefine Works">
           <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span class="hidden sm:inline">Quick Tour</span>
+          <span class="hidden sm:inline">Tour</span>
         </button>
 
         <!-- Documentation Link -->
-        <a href="/docs" target="_blank" class="px-2.5 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-elevated transition-colors border border-transparent hover:border-surface-border hidden lg:inline-block">
-          API Docs
+        <a href="/docs" target="_blank" class="px-2 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-elevated transition-colors hidden lg:inline-block">
+          Docs
         </a>
 
         <!-- LLM Provider Settings Modal Trigger -->
-        <button onclick="toggleSettingsDrawer(true)" class="px-2 sm:px-2.5 py-1 rounded text-xs text-zinc-400 hover:text-zinc-200 hover:bg-surface-elevated transition border border-surface-border flex items-center space-x-1.5 shrink-0" title="Configure LLM Engine (Gemini, Claude, OpenAI, Ollama)">
-          <svg class="w-3.5 h-3.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <button onclick="toggleSettingsDrawer(true)" class="px-2.5 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-elevated transition-colors border border-surface-border flex items-center space-x-1.5 shrink-0" title="Configure LLM Engine (Gemini, Claude, OpenAI, Ollama)">
+          <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
           </svg>
-          <span class="hidden sm:inline">Engine Config</span>
+          <span class="hidden sm:inline">Engine</span>
         </button>
 
         <!-- Multi-Tenant Auth Status & Action Group -->
-        <div id="auth-guest-section" class="flex items-center space-x-1.5 pl-1 border-l border-surface-border shrink-0">
-          <button id="auth-btn-signin-nav" onclick="openAuthModal('login')" class="px-2.5 py-1 rounded text-xs font-medium text-zinc-300 hover:text-white hover:bg-surface-elevated transition border border-surface-border">
+        <div id="auth-guest-section" class="flex items-center space-x-2 pl-2 border-l border-surface-border shrink-0">
+          <button id="auth-btn-signin-nav" onclick="openAuthModal('login')" class="px-2.5 py-1 rounded-md text-xs font-medium text-[#a1a1a6] hover:text-[#ededed] transition-colors">
             Sign In
           </button>
-          <button id="auth-btn-register-nav" onclick="openAuthModal('register')" class="px-2.5 py-1 rounded text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 transition shadow-sm hidden md:inline-block">
+          <button id="auth-btn-register-nav" onclick="openAuthModal('register')" class="px-3 py-1 rounded-md text-xs font-medium text-[#141415] bg-[#ededed] hover:bg-white transition-colors hidden md:inline-block">
             Register
           </button>
         </div>
 
-        <div id="auth-user-section" class="hidden flex items-center space-x-2 pl-1 border-l border-surface-border">
-          <button onclick="openUserSessionsModal()" class="px-2 py-1 rounded text-xs text-zinc-300 hover:text-white hover:bg-surface-elevated transition border border-surface-border flex items-center space-x-1" title="View your saved sessions">
-            <svg class="w-3.5 h-3.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        <div id="auth-user-section" class="hidden flex items-center space-x-2 pl-2 border-l border-surface-border">
+          <button onclick="openUserSessionsModal()" class="px-2.5 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-elevated transition-colors border border-surface-border flex items-center space-x-1.5" title="View your saved sessions">
+            <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
             <span class="hidden md:inline">My Sessions</span>
           </button>
-          <div class="flex items-center space-x-1.5 px-2 py-1 rounded bg-surface-elevated border border-surface-border text-xs">
-            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="user-display-email" class="font-medium text-zinc-200 max-w-[130px] truncate">user@example.com</span>
+          <div class="flex items-center space-x-1.5 px-2.5 py-1 rounded-md bg-surface-elevated border border-surface-border text-xs">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span>
+            <span id="user-display-email" class="font-medium text-[#ededed] max-w-[130px] truncate">user@example.com</span>
           </div>
-          <button onclick="handleLogout()" class="px-2 py-1 rounded text-xs text-zinc-400 hover:text-rose-400 hover:bg-surface-elevated transition border border-surface-border" title="Sign out">
+          <button onclick="handleLogout()" class="px-2 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#e5484d] hover:bg-surface-elevated transition-colors" title="Sign out">
             Sign Out
           </button>
         </div>
@@ -194,31 +196,31 @@
     </div>
   </header>
 
-  <!-- WORKFLOW STEPPER BAR (Sleek Linear/Stripe style) -->
-  <div class="bg-surface-base/90 border-b border-surface-border sticky top-14 z-30">
+  <!-- WORKFLOW STEPPER BAR -->
+  <div class="bg-surface-base border-b border-surface-border sticky top-14 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <nav class="flex items-center space-x-2 sm:space-x-4 py-2.5 overflow-x-auto text-xs font-medium">
         
         <!-- Step 1 Button -->
-        <button onclick="goToStep(1)" id="step-btn-1" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition text-white bg-surface-card border border-surface-border shadow-sm shrink-0 whitespace-nowrap">
-          <span class="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold" id="step-num-1">1</span>
-          <span>Upload & Profile</span>
+        <button onclick="goToStep(1)" id="step-btn-1" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition-colors text-[#ededed] bg-surface-card border border-surface-border shrink-0 whitespace-nowrap">
+          <span class="w-4 h-4 rounded bg-[#3b82f6] text-white flex items-center justify-center text-xs font-mono tabular-nums" id="step-num-1">1</span>
+          <span>Upload &amp; Profile</span>
         </button>
 
-        <span class="text-zinc-600 select-none shrink-0">→</span>
+        <span class="text-[#85858b] select-none shrink-0">/</span>
 
         <!-- Step 2 Button -->
-        <button onclick="goToStep(2)" id="step-btn-2" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition text-zinc-400 hover:text-zinc-200 hover:bg-surface-card border border-transparent shrink-0 whitespace-nowrap">
-          <span class="w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-xs font-semibold" id="step-num-2">2</span>
-          <span>Review & Clean</span>
+        <button onclick="goToStep(2)" id="step-btn-2" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition-colors text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card border border-transparent shrink-0 whitespace-nowrap">
+          <span class="w-4 h-4 rounded bg-surface-elevated text-[#85858b] flex items-center justify-center text-xs font-mono tabular-nums" id="step-num-2">2</span>
+          <span>Review &amp; Clean</span>
         </button>
 
-        <span class="text-zinc-600 select-none shrink-0">→</span>
+        <span class="text-[#85858b] select-none shrink-0">/</span>
 
         <!-- Step 3 Button -->
-        <button onclick="goToStep(3)" id="step-btn-3" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition text-zinc-400 hover:text-zinc-200 hover:bg-surface-card border border-transparent shrink-0 whitespace-nowrap">
-          <span class="w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-xs font-semibold" id="step-num-3">3</span>
-          <span>Results & Export</span>
+        <button onclick="goToStep(3)" id="step-btn-3" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition-colors text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card border border-transparent shrink-0 whitespace-nowrap">
+          <span class="w-4 h-4 rounded bg-surface-elevated text-[#85858b] flex items-center justify-center text-xs font-mono tabular-nums" id="step-num-3">3</span>
+          <span>Results &amp; Export</span>
         </button>
 
       </nav>
@@ -233,144 +235,155 @@
     <!-- ============================================================ -->
     <section id="step-1" class="space-y-6 min-w-0 max-w-full overflow-hidden">
       
-      <!-- Primary Upload Interface -->
-      <div id="upload-panel" class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-6">
-        
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="text-base font-semibold text-white">Import & Profile Dataset</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Upload a CSV file for deep structural profiling, type inference, missing value detection, and anomaly classification.</p>
-          </div>
-          <div class="flex items-center space-x-2 text-xs font-mono text-zinc-500">
-            <span class="px-2 py-0.5 rounded bg-surface-elevated border border-surface-border">Max: 50MB</span>
-            <span class="px-2 py-0.5 rounded bg-surface-elevated border border-surface-border">UTF-8 / ASCII</span>
-          </div>
-        </div>
+      <!-- Primary Upload Workbench (Asymmetric 2-Column Split) -->
+      <div id="upload-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-        <!-- Drag & Drop Zone -->
-        <div id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="border-2 border-dashed border-surface-border hover:border-blue-500/50 rounded-xl p-8 sm:p-10 text-center transition cursor-pointer bg-surface-elevated/30 hover:bg-surface-elevated/60" onclick="document.getElementById('file-input').click()">
-          <input type="file" id="file-input" accept=".csv" class="hidden" onchange="onFileSelected(this.files)">
-          
-          <div class="w-12 h-12 mx-auto rounded-xl bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center mb-3">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-          </div>
-
-          <p class="text-xs font-semibold text-zinc-200">
-            <span class="text-blue-400 hover:underline">Click to browse</span> or drag and drop your CSV dataset here
-          </p>
-          <p class="text-xs text-zinc-500 mt-1.5">Standard comma, semicolon, tab, or pipe-delimited CSV files</p>
-        </div>
-
-        <!-- File Selected State Card -->
-        <div id="file-selected-card" class="hidden bg-surface-elevated rounded-xl border border-surface-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center shrink-0">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
+        <!-- Left: CSV Import & Pipeline Ledger -->
+        <div class="lg:col-span-7 bg-surface-card rounded-xl border border-surface-border p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-medium text-[#ededed]">Import &amp; Profile Dataset</h2>
+              <p class="text-xs text-[#a1a1a6] mt-1">Upload a CSV file for local schema profiling, type inference, and anomaly detection.</p>
             </div>
-            <div class="min-w-0">
-              <p class="text-xs font-semibold text-zinc-100 truncate font-mono" id="selected-file-name">-</p>
-              <p class="text-xs text-zinc-500 mt-0.5" id="selected-file-size">-</p>
+            <div class="flex items-center space-x-2 text-xs font-mono text-[#85858b] shrink-0 tabular-nums">
+              <span>Max 50 MB</span>
+              <span>·</span>
+              <span>UTF-8</span>
             </div>
           </div>
 
-          <div class="flex items-center space-x-2 shrink-0">
-            <button onclick="resetFileSelection()" class="px-3 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-zinc-200 bg-surface-card border border-surface-border transition">
-              Replace File
-            </button>
-            <button onclick="profileDataset()" id="btn-start-profile" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center space-x-1.5 shadow-sm">
-              <span id="btn-start-profile-text">Profile Dataset</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Real-Time Upload Progress Feedback Bar -->
-        <div id="upload-progress-container" class="hidden space-y-2 bg-surface-elevated p-4 rounded-xl border border-surface-border">
-          <div class="flex justify-between items-center text-xs font-mono">
-            <span id="upload-progress-label" class="text-zinc-300 font-medium">Uploading dataset...</span>
-            <span id="upload-progress-pct" class="text-blue-400 font-semibold">0%</span>
-          </div>
-          <div class="w-full h-2 bg-surface-card rounded-full overflow-hidden border border-surface-border">
-            <div id="upload-progress-bar" class="h-full bg-blue-600 transition-colors duration-150 rounded-full" style="width: 0%"></div>
-          </div>
-        </div>
-
-        <!-- Sample Demonstration Datasets Section -->
-        <div class="pt-4 border-t border-surface-border space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-zinc-300">Or explore with a demonstration dataset</span>
-            <span class="text-xs text-zinc-500">Real-world messy data scenarios</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <!-- Drag & Drop Zone -->
+          <div id="dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)" class="border border-dashed border-[rgba(237,237,237,0.16)] hover:border-[#3b82f6] rounded-xl p-8 text-center transition-colors cursor-pointer bg-surface-base hover:bg-surface-elevated/40" onclick="document.getElementById('file-input').click()">
+            <input type="file" id="file-input" accept=".csv" class="hidden" onchange="onFileSelected(this.files)">
             
-            <!-- Sample 1: Real-World 23k Rows -->
-            <div onclick="selectSampleByName('indian_tech_jobs_2026.csv')" class="p-3.5 rounded-lg bg-surface-elevated hover:bg-surface-card border border-surface-border hover:border-blue-500/40 cursor-pointer transition space-y-2 group relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <span class="font-medium text-zinc-200 group-hover:text-blue-400 transition font-mono">Tech Jobs Market</span>
-                <span class="text-xs px-1.5 py-0.5 rounded bg-blue-950/40 text-blue-300 border border-blue-800/50 font-mono font-semibold">23,201 rows</span>
+            <div class="w-10 h-10 mx-auto rounded-lg bg-surface-elevated border border-surface-border text-[#a1a1a6] flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+              </svg>
+            </div>
+
+            <p class="text-sm font-medium text-[#ededed]">
+              Drop your CSV dataset or <span class="text-[#3b82f6] hover:underline">browse files</span>
+            </p>
+            <p class="text-xs text-[#85858b] mt-1">Supports comma, semicolon, tab, or pipe-delimited CSVs</p>
+          </div>
+
+          <!-- File Selected State Card -->
+          <div id="file-selected-card" class="hidden bg-surface-elevated rounded-xl border border-surface-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-surface-card border border-surface-border text-[#3b82f6] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                </svg>
               </div>
-              <p class="text-xs text-zinc-400 leading-relaxed">Real scraped tech hiring dataset (32 cols, 14 MB) with city clusters (Bengaluru/Bangalore), unstandardized salaries, and raw skills.</p>
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-xs text-blue-400 font-medium inline-block">Load & Profile →</span>
-                <span class="text-xs px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 font-mono">REAL-WORLD</span>
+              <div class="min-w-0">
+                <p class="text-xs font-medium text-[#ededed] truncate font-mono" id="selected-file-name">-</p>
+                <p class="text-xs text-[#85858b] mt-0.5 tabular-nums" id="selected-file-size">-</p>
               </div>
             </div>
 
-            <!-- Sample 2: Real-World 33k Rows -->
-            <div onclick="selectSampleByName('ott_viewer_dropoff_retention_us_v1.0.csv')" class="p-3.5 rounded-lg bg-surface-elevated hover:bg-surface-card border border-surface-border hover:border-purple-500/40 cursor-pointer transition space-y-2 group relative overflow-hidden">
-              <div class="flex items-center justify-between">
-                <span class="font-medium text-zinc-200 group-hover:text-purple-400 transition font-mono">OTT Viewer Retention</span>
-                <span class="text-xs px-1.5 py-0.5 rounded bg-purple-950/40 text-purple-300 border border-purple-800/50 font-mono font-semibold">33,171 rows</span>
-              </div>
-              <p class="text-xs text-zinc-400 leading-relaxed">Real streaming platform telemetry (23 cols, 3.5 MB) across Netflix, Prime & Hulu with viewer drop-off probabilities and pacing scores.</p>
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-xs text-purple-400 font-medium inline-block">Load & Profile →</span>
-                <span class="text-xs px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 font-mono">REAL-WORLD</span>
-              </div>
+            <div class="flex items-center space-x-2 shrink-0">
+              <button onclick="resetFileSelection()" class="px-3 py-1.5 rounded-lg text-xs text-[#a1a1a6] hover:text-[#ededed] bg-surface-card border border-surface-border transition-colors">
+                Replace
+              </button>
+              <button onclick="profileDataset()" id="btn-start-profile" class="px-4 py-1.5 rounded-lg bg-[#ededed] hover:bg-white text-[#141415] text-xs font-medium transition-colors flex items-center space-x-1.5">
+                <span id="btn-start-profile-text">Profile Dataset</span>
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </button>
             </div>
+          </div>
 
-            <!-- Sample 3: Real-World Employee Records -->
-            <div onclick="selectSampleByName('Messy_Employee_dataset.csv')" class="p-3.5 rounded-lg bg-surface-elevated hover:bg-surface-card border border-surface-border hover:border-emerald-500/40 cursor-pointer transition space-y-2 group">
-              <div class="flex items-center justify-between">
-                <span class="font-medium text-zinc-200 group-hover:text-emerald-400 transition font-mono">Employee Records</span>
-                <span class="text-xs px-1.5 py-0.5 rounded bg-emerald-950/30 text-emerald-400 border border-emerald-900/40 font-mono">1,020 rows</span>
-              </div>
-              <p class="text-xs text-zinc-400 leading-relaxed">Casing inconsistencies, missing department values, dirty phone numbers, and unparsed dates for rapid benchmark testing.</p>
-              <div class="flex items-center justify-between pt-1">
-                <span class="text-xs text-emerald-400 font-medium inline-block">Load & Profile →</span>
-                <span class="text-xs px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">117 KB</span>
-              </div>
+          <!-- Real-Time Upload Progress Feedback Bar -->
+          <div id="upload-progress-container" class="hidden space-y-2 bg-surface-elevated p-4 rounded-xl border border-surface-border">
+            <div class="flex justify-between items-center text-xs font-mono">
+              <span id="upload-progress-label" class="text-[#ededed] font-medium">Uploading dataset...</span>
+              <span id="upload-progress-pct" class="text-[#3b82f6] font-medium tabular-nums">0%</span>
             </div>
+            <div class="w-full h-1.5 bg-surface-card rounded-full overflow-hidden border border-surface-border">
+              <div id="upload-progress-bar" class="h-full bg-[#3b82f6] transition-colors duration-150 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
 
+          <!-- Quiet 4-Stage Pipeline Index -->
+          <div id="first-time-explainer" class="pt-4 border-t border-surface-border grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <div class="space-y-1">
+              <span class="font-mono text-[#85858b] block tabular-nums">01 · Profile</span>
+              <p class="text-[#a1a1a6] leading-relaxed">Local delimiter, dtype, and anomaly scan.</p>
+            </div>
+            <div class="space-y-1">
+              <span class="font-mono text-[#85858b] block tabular-nums">02 · Plan</span>
+              <p class="text-[#a1a1a6] leading-relaxed">Metadata-only AI rules without raw rows.</p>
+            </div>
+            <div class="space-y-1">
+              <span class="font-mono text-[#85858b] block tabular-nums">03 · Review</span>
+              <p class="text-[#a1a1a6] leading-relaxed">3-tier approval gate with full control.</p>
+            </div>
+            <div class="space-y-1">
+              <span class="font-mono text-[#85858b] block tabular-nums">04 · Diff</span>
+              <p class="text-[#a1a1a6] leading-relaxed">Checkpointed Python execution and undo.</p>
+            </div>
           </div>
         </div>
 
-        <!-- Workflow Explainer (Empty State Value Proposition) -->
-        <div id="first-time-explainer" class="pt-4 border-t border-surface-border">
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs text-zinc-400">
-            <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-xs font-mono text-blue-400 font-semibold block">01 · DEEP PROFILING</span>
-              <p class="text-xs text-zinc-300">Detect delimiters, dtypes, null patterns, and statistical anomalies locally.</p>
+        <!-- Right: Sample Demonstration Datasets Ledger -->
+        <div class="lg:col-span-5 bg-surface-card rounded-xl border border-surface-border overflow-hidden">
+          <div class="px-5 py-4 border-b border-surface-border flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-medium text-[#ededed]">Sample Datasets</h3>
+              <p class="text-xs text-[#85858b] mt-0.5">Load a pre-staged messy CSV to test the workbench</p>
             </div>
-            <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-xs font-mono text-purple-400 font-semibold block">02 · AI PLANNING</span>
-              <p class="text-xs text-zinc-300">Synthesizes targeted cleaning operations under strict zero-raw-data privacy.</p>
+            <span class="text-xs font-mono text-[#85858b] tabular-nums">3</span>
+          </div>
+
+          <div class="divide-y divide-[rgba(237,237,237,0.08)]">
+            
+            <!-- Sample 1 -->
+            <div onclick="selectSampleByName('indian_tech_jobs_2026.csv')" class="p-4 hover:bg-surface-elevated/60 cursor-pointer transition-colors group flex items-start justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm font-medium text-[#ededed] group-hover:text-[#3b82f6] transition-colors">Tech Jobs Market</span>
+                  <span class="text-xs font-mono text-[#85858b]">· 14 MB</span>
+                </div>
+                <p class="text-xs text-[#a1a1a6] leading-relaxed">Scraped hiring data (32 cols) with city clusters, mixed salaries, and raw skills.</p>
+              </div>
+              <div class="text-right shrink-0 space-y-1">
+                <span class="text-xs font-mono text-[#ededed] tabular-nums block">23,201 rows</span>
+                <span class="text-xs text-[#85858b] group-hover:text-[#ededed] transition-colors block">Load →</span>
+              </div>
             </div>
-            <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-xs font-mono text-amber-400 font-semibold block">03 · 3-TIER REVIEW</span>
-              <p class="text-xs text-zinc-300">Inspect safe repairs, statistical reviews, and destructive actions with full control.</p>
+
+            <!-- Sample 2 -->
+            <div onclick="selectSampleByName('ott_viewer_dropoff_retention_us_v1.0.csv')" class="p-4 hover:bg-surface-elevated/60 cursor-pointer transition-colors group flex items-start justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm font-medium text-[#ededed] group-hover:text-[#3b82f6] transition-colors">OTT Viewer Retention</span>
+                  <span class="text-xs font-mono text-[#85858b]">· 3.5 MB</span>
+                </div>
+                <p class="text-xs text-[#a1a1a6] leading-relaxed">Streaming telemetry (23 cols) with drop-off probabilities and pacing scores.</p>
+              </div>
+              <div class="text-right shrink-0 space-y-1">
+                <span class="text-xs font-mono text-[#ededed] tabular-nums block">33,171 rows</span>
+                <span class="text-xs text-[#85858b] group-hover:text-[#ededed] transition-colors block">Load →</span>
+              </div>
             </div>
-            <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-xs font-mono text-emerald-400 font-semibold block">04 · DETERMINISM</span>
-              <p class="text-xs text-zinc-300">Vectorized Python execution, side-by-side diffs, and rollback checkpoints.</p>
+
+            <!-- Sample 3 -->
+            <div onclick="selectSampleByName('Messy_Employee_dataset.csv')" class="p-4 hover:bg-surface-elevated/60 cursor-pointer transition-colors group flex items-start justify-between gap-4">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center space-x-2">
+                  <span class="text-sm font-medium text-[#ededed] group-hover:text-[#3b82f6] transition-colors">Employee Records</span>
+                  <span class="text-xs font-mono text-[#85858b]">· 117 KB</span>
+                </div>
+                <p class="text-xs text-[#a1a1a6] leading-relaxed">Casing drift, missing departments, dirty phone numbers, and unparsed dates.</p>
+              </div>
+              <div class="text-right shrink-0 space-y-1">
+                <span class="text-xs font-mono text-[#ededed] tabular-nums block">1,020 rows</span>
+                <span class="text-xs text-[#85858b] group-hover:text-[#ededed] transition-colors block">Load →</span>
+              </div>
             </div>
+
           </div>
         </div>
 
