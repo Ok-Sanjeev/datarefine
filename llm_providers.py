@@ -52,6 +52,14 @@ class BaseLLMProvider(ABC):
         pass
 
 
+def _sanitize_key_value(raw: Optional[str]) -> Optional[str]:
+    """Strip accidental whitespace and surrounding quotes from env/input API keys."""
+    if not raw:
+        return None
+    cleaned = raw.strip().strip('"').strip("'").strip()
+    return cleaned or None
+
+
 class GeminiProvider(BaseLLMProvider):
     """Google Gemini Provider using google.genai."""
 
@@ -64,7 +72,7 @@ class GeminiProvider(BaseLLMProvider):
         super().__init__(model_name=model_name, api_key=api_key)
         self._client = client
         if self._client is None:
-            resolved_key = api_key or os.getenv("GEMINI_API_KEY")
+            resolved_key = _sanitize_key_value(api_key) or _sanitize_key_value(os.getenv("GEMINI_API_KEY"))
             if not resolved_key:
                 raise ValueError("GEMINI_API_KEY is not configured.")
             from google import genai

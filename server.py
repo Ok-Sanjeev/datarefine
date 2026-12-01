@@ -1590,6 +1590,11 @@ def api_plan(req: PlanRequest, request: Request = None):
             )
         # Handle authentication / invalid key errors safely
         if any(sig in err_msg for sig in ["400", "401", "403", "API_KEY_INVALID", "INVALID_ARGUMENT", "PERMISSION_DENIED"]) and ("key" in err_msg.lower() or "auth" in err_msg.lower() or "credential" in err_msg.lower()):
+            if "API_KEY_INVALID" in err_msg:
+                raise HTTPException(
+                    status_code=401,
+                    detail=f"Authentication or key error ({req.provider}): Google rejected the configured API key (API_KEY_INVALID). Check GEMINI_API_KEY in server environment variables or enter a valid key in Engine Settings.",
+                )
             clean_detail = sanitize_secret_strings(err_msg)
             raise HTTPException(
                 status_code=401,
