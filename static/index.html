@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataRefine — AI-Powered Data Preparation & Quality Platform</title>
-  <meta name="description" content="DataRefine: Industrial data wrangling built natively in Python. Profile, explore, cluster, transform with safe expressions, and clean datasets with deterministic control.">
+  <title>DataRefine — Deterministic Data Preparation & Quality Workbench</title>
+  <meta name="description" content="DataRefine: Deterministic data wrangling built natively in Python. Profile, explore, cluster, transform with AST-sandboxed expressions, and audit every cell change.">
 
   <!-- Favicon: Precision Grid Mark -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090a0f'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h16M13 7v18M19 7v18' stroke='%233b82f6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141415'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h16M13 7v18M19 7v18' stroke='%233b82f6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,90 +18,114 @@
         extend: {
           colors: {
             surface: {
-              base: '#090a0f',
-              card: '#11141e',
-              elevated: '#171c28',
-              border: '#1f2536',
-              borderMuted: '#2b3247'
+              deepest: '#0f0f10',
+              base: '#141415',
+              card: '#19191b',
+              elevated: '#232325',
+              border: 'rgba(237, 237, 237, 0.08)',
+              borderMuted: 'rgba(237, 237, 237, 0.14)'
+            },
+            ink: {
+              primary: '#ededed',
+              secondary: '#a1a1a6',
+              muted: '#85858b'
             },
             accent: {
-              DEFAULT: '#2563eb',
-              hover: '#1d4ed8'
+              DEFAULT: '#3b82f6',
+              hover: '#2563eb'
+            },
+            semantic: {
+              positive: '#4cc38a',
+              warning: '#eab308',
+              negative: '#e5484d'
             }
           },
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'monospace']
+            sans: ['"IBM Plex Sans"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'SFMono-Regular', 'Menlo', 'monospace']
           }
         }
       }
     }
   </script>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --ease-out-ledger: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     body {
-      background-color: #090a0f;
-      color: #e4e4e7;
-      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      background-color: #141415;
+      color: #ededed;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-transition {
+      transition-property: color, background-color, border-color, opacity, transform;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out-ledger);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #090a0f; }
-    ::-webkit-scrollbar-thumb { background: #272c3d; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #373f55; }
+    ::-webkit-scrollbar-track { background: #141415; }
+    ::-webkit-scrollbar-thumb { background: #2b2b2e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a3f; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600/30 selection:text-blue-200">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#3b82f6]/25 selection:text-[#ededed]">
 
   <!-- PUBLIC NAVIGATION HEADER -->
-  <header class="bg-surface-card/90 backdrop-blur-md border-b border-surface-border sticky top-0 z-40">
+  <header class="bg-[#141415]/95 border-b border-[rgba(237,237,237,0.08)] sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      
-      <!-- Brand Logo, Name & Subtitle -->
+
+      <!-- Brand Logo & Name -->
       <a href="/" class="flex items-center space-x-3 group">
-        <svg class="w-7 h-7 text-blue-500 shrink-0 group-hover:text-blue-400 transition" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-          <rect width="32" height="32" rx="6" fill="#171c28" stroke="#1f2536" stroke-width="1"/>
-          <path d="M8 11h16M8 16h16M8 21h16M13 8v16M19 8v16" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/>
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="6" fill="#19191b" stroke="rgba(237,237,237,0.12)" stroke-width="1"/>
+          <path d="M8 11h16M8 16h16M8 21h16M13 8v16M19 8v16" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
         <div class="flex flex-col">
-          <span class="text-sm font-bold tracking-tight text-white leading-none">DataRefine</span>
-          <span class="text-[10px] text-zinc-500 font-medium">AI Data Cleaner & Data Refinement Platform</span>
+          <span class="text-sm font-semibold tracking-[-0.01em] text-[#ededed] leading-none">DataRefine</span>
+          <span class="text-xs text-[#85858b] mt-1 leading-none">Data preparation &amp; quality workbench</span>
         </div>
       </a>
 
-      <!-- Minimal Navigation Links -->
-      <nav class="hidden lg:flex items-center space-x-6 text-xs font-medium text-zinc-400">
-        <a href="#features" class="hover:text-zinc-200 transition">Features</a>
-        <a href="#studio" class="text-blue-400 hover:text-blue-300 transition flex items-center space-x-1">
-          <span>DataRefine Studio</span>
-        </a>
-        <a href="#how-it-works" class="hover:text-zinc-200 transition">Workflow</a>
-        <a href="#operations" class="hover:text-zinc-200 transition">52 Operations</a>
-        <a href="#privacy" class="hover:text-zinc-200 transition">Strict Privacy</a>
-        <a href="/docs" target="_blank" class="hover:text-zinc-200 transition">API Docs</a>
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm font-normal text-[#a1a1a6]">
+        <a href="#studio" class="text-[#ededed] hover:text-[#3b82f6] ledger-transition">Studio</a>
+        <a href="#how-it-works" class="hover:text-[#ededed] ledger-transition">Workflow</a>
+        <a href="#features" class="hover:text-[#ededed] ledger-transition">Architecture</a>
+        <a href="#operations" class="hover:text-[#ededed] ledger-transition">52 Operations</a>
+        <a href="#privacy" class="hover:text-[#ededed] ledger-transition">Privacy</a>
+        <a href="/docs" target="_blank" class="hover:text-[#ededed] ledger-transition">API Docs</a>
       </nav>
 
       <!-- Primary Call to Action & Mobile Menu Button -->
       <div class="flex items-center space-x-3">
-        <a href="https://github.com/Ok-Sanjeev/datarefine" target="_blank" class="hidden sm:flex items-center space-x-1.5 text-xs text-zinc-400 hover:text-zinc-200 px-3 py-1.5 rounded-lg border border-surface-border hover:bg-surface-elevated transition">
+        <a href="https://github.com/Ok-Sanjeev/datarefine" target="_blank" class="hidden sm:inline-flex items-center space-x-2 text-xs text-[#a1a1a6] hover:text-[#ededed] px-3 py-2 rounded-lg border border-[rgba(237,237,237,0.08)] hover:bg-[#232325] ledger-transition">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
           <span>GitHub</span>
         </a>
-        <a href="/app" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition shadow-sm flex items-center space-x-1.5">
+        <a href="/app" class="px-4 py-2 rounded-lg bg-[#ededed] hover:bg-white text-[#141415] text-xs font-medium ledger-transition inline-flex items-center space-x-2">
           <span>Launch Studio</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
           </svg>
         </a>
         <!-- Mobile Menu Toggle Button (M2) -->
-        <button id="navToggle" class="lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-surface-elevated transition focus:outline-none" aria-label="Open menu" aria-expanded="false">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        <button id="navToggle" class="lg:hidden p-2 rounded-lg text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325] ledger-transition focus:outline-none focus:ring-2 focus:ring-[#3b82f6]" aria-label="Open menu" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
       </div>
@@ -109,348 +133,334 @@
     </div>
 
     <!-- Mobile Collapsible Navigation Menu (M2) -->
-    <nav id="mobileNav" class="hidden lg:hidden flex-col space-y-2.5 px-6 py-4 bg-surface-card border-t border-surface-border text-sm font-medium text-zinc-300">
-      <a href="#features" class="hover:text-blue-400 transition py-1">Features</a>
-      <a href="#studio" class="text-blue-400 hover:text-blue-300 transition py-1 flex items-center space-x-1">
-        <span>DataRefine Studio</span>
-      </a>
-      <a href="#how-it-works" class="hover:text-blue-400 transition py-1">Workflow</a>
-      <a href="#operations" class="hover:text-blue-400 transition py-1">52 Operations</a>
-      <a href="#privacy" class="hover:text-blue-400 transition py-1">Strict Privacy</a>
-      <a href="/docs" target="_blank" class="hover:text-zinc-200 transition py-1">API Docs</a>
+    <nav id="mobileNav" class="hidden lg:hidden flex-col space-y-2 px-6 py-4 bg-[#19191b] border-t border-[rgba(237,237,237,0.08)] text-sm font-normal text-[#a1a1a6]">
+      <a href="#studio" class="text-[#ededed] hover:text-[#3b82f6] ledger-transition py-1.5 block">Studio</a>
+      <a href="#how-it-works" class="hover:text-[#ededed] ledger-transition py-1.5 block">Workflow</a>
+      <a href="#features" class="hover:text-[#ededed] ledger-transition py-1.5 block">Architecture</a>
+      <a href="#operations" class="hover:text-[#ededed] ledger-transition py-1.5 block">52 Operations</a>
+      <a href="#privacy" class="hover:text-[#ededed] ledger-transition py-1.5 block">Privacy</a>
+      <a href="/docs" target="_blank" class="hover:text-[#ededed] ledger-transition py-1.5 block">API Docs</a>
     </nav>
   </header>
 
   <!-- MAIN CONTENT CONTAINER -->
   <main class="flex-1">
 
-    <!-- HERO SECTION -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 text-center space-y-6">
-      
-      <!-- Multi-Badge Announcement Pill -->
-      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface-elevated text-zinc-300 border border-surface-border">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
-        <span class="text-emerald-400 font-semibold">DataRefine Studio</span>
-        <span class="text-zinc-600">·</span>
-        <span>52 Deterministic Operations</span>
-        <span class="text-zinc-600">·</span>
-        <span>AST-Sandboxed Expressions</span>
-        <span class="text-zinc-600">·</span>
-        <span class="text-blue-400 font-mono">186 Tests Passing (100%)</span>
-      </div>
+    <!-- HERO SECTION: Editorial Split + Live Diff Ledger -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-16 sm:pb-24 space-y-12">
 
-      <!-- Headline -->
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight max-w-4xl mx-auto leading-tight sm:leading-tight">
-        Industrial Data Wrangling, Built Natively in Python
-      </h1>
-
-      <!-- Description -->
-      <p class="text-sm sm:text-base text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-        An intelligent data preparation platform combining advanced profiling, clustering, faceted exploration, secure transformations and entity reconciliation — built for reliable, reproducible and privacy-conscious data cleaning.
-      </p>
-
-      <!-- Hero Call-to-Actions -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-        <a href="/app" class="w-full sm:w-auto px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition flex items-center justify-center space-x-2 shadow-sm">
-          <span>Launch DataRefine Studio</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
-        </a>
-
-        <a href="#studio" class="w-full sm:w-auto px-5 py-3 rounded-lg bg-surface-elevated hover:bg-zinc-800 text-zinc-300 border border-surface-border text-xs font-medium transition flex items-center justify-center space-x-1.5">
-          <span>Explore DataRefine Studio</span>
-          <span class="text-blue-400">↓</span>
-        </a>
-      </div>
-
-      <!-- Genuine Product Visual (Reflecting the 6-Tab Studio) -->
-      <div class="pt-8 max-w-5xl mx-auto">
-        <div class="bg-surface-card rounded-xl border border-surface-border p-4 sm:p-6 shadow-2xl text-left space-y-4">
-          
-          <!-- Mock Header Bar with Studio Tabs -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-surface-border gap-3 text-xs text-zinc-400 font-mono">
-            <div class="flex items-center space-x-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-500/80"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
-              <span class="ml-2 text-zinc-300">indian_tech_jobs_2026.csv · 23,201 rows · 32 columns</span>
-            </div>
-            <div class="flex items-center space-x-2 text-[11px] font-sans">
-              <span class="text-emerald-400 bg-emerald-950/30 border border-emerald-800/40 px-2.5 py-0.5 rounded font-mono">
-                52 Operations Active
-              </span>
-              <span class="text-blue-400 bg-blue-950/30 border border-blue-800/40 px-2 py-0.5 rounded font-mono">
-                AST Sandbox Safe
-              </span>
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="flex items-center space-x-3 text-xs font-mono text-[#85858b] tabular-nums">
+            <span class="inline-flex items-center space-x-2 text-[#4cc38a]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span>
+              <span>Python 3.12 · FastAPI · Pandas</span>
+            </span>
+            <span>/</span>
+            <span>52 deterministic operations</span>
+            <span>/</span>
+            <span>351 tests passing</span>
           </div>
 
-          <!-- Studio Toolbar Mockup -->
-          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] font-medium border-b border-surface-border/50 text-zinc-400">
-            <span class="px-2.5 py-1 rounded-md bg-blue-600/20 text-blue-400 border border-blue-500/30 flex items-center space-x-1">
-              <span>📊 Quality & Profiling</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-md bg-surface-elevated hover:text-zinc-200 border border-surface-border flex items-center space-x-1">
-              <span>🔍 Facets & Explore</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-md bg-surface-elevated hover:text-zinc-200 border border-surface-border flex items-center space-x-1">
-              <span>🧩 Clustering Studio</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-md bg-surface-elevated hover:text-zinc-200 border border-surface-border flex items-center space-x-1">
-              <span>⚡ Expression Engine</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-md bg-surface-elevated hover:text-zinc-200 border border-surface-border flex items-center space-x-1">
-              <span>🌐 Entity Reconcile</span>
-            </span>
-            <span class="px-2.5 py-1 rounded-md bg-surface-elevated hover:text-zinc-200 border border-surface-border flex items-center space-x-1">
-              <span>📜 Workflow & Recipes</span>
-            </span>
-          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-medium text-[#ededed] tracking-[-0.025em] leading-[1.06]">
+            Deterministic data cleaning with cell-level audit control
+          </h1>
 
-          <!-- Mock Stats Strip -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-              <span class="text-zinc-500 text-[10px] block uppercase font-mono">Missing Values</span>
-              <span class="text-base font-semibold text-white font-mono mt-0.5 block">3,412 cells</span>
-              <span class="text-[10px] text-zinc-500">Imputed & Replaced</span>
-            </div>
-            <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-              <span class="text-zinc-500 text-[10px] block uppercase font-mono">Text Clusters</span>
-              <span class="text-base font-semibold text-purple-400 font-mono mt-0.5 block">38 Groups Found</span>
-              <span class="text-[10px] text-zinc-500">Bengaluru / Bangalore</span>
-            </div>
-            <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-              <span class="text-zinc-500 text-[10px] block uppercase font-mono">Expression Transforms</span>
-              <span class="text-base font-semibold text-blue-400 font-mono mt-0.5 block">AST Evaluated</span>
-              <span class="text-[10px] text-zinc-500">Zero eval/exec risk</span>
-            </div>
-            <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-              <span class="text-zinc-500 text-[10px] block uppercase font-mono">Safety & Test Suite</span>
-              <span class="text-base font-semibold text-emerald-400 font-mono mt-0.5 block">186 Tests Passing</span>
-              <span class="text-[10px] text-zinc-500">100% Pass Rate</span>
-            </div>
-          </div>
-
-          <!-- Side-by-Side Visual Diff Preview -->
-          <div class="overflow-x-auto rounded-lg border border-surface-border font-mono text-xs">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-surface-elevated text-zinc-400 text-[11px] border-b border-surface-border">
-                <tr>
-                  <th class="px-3 py-2 text-zinc-500 font-normal">#</th>
-                  <th class="px-3 py-2 font-normal text-zinc-300">job_id</th>
-                  <th class="px-3 py-2 font-normal text-zinc-300">job_title</th>
-                  <th class="px-3 py-2 font-normal text-zinc-300">company_name</th>
-                  <th class="px-3 py-2 font-normal text-zinc-300">location (Clustered)</th>
-                  <th class="px-3 py-2 font-normal text-zinc-300">role_category (Reconciled)</th>
-                  <th class="px-3 py-2 font-normal text-zinc-300">experience_raw</th>
-                  <th class="px-3 py-2 font-normal text-zinc-300">salary_raw</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-surface-border text-zinc-300 text-[11px]">
-                <tr class="hover:bg-surface-elevated/30">
-                  <td class="px-3 py-2 text-zinc-500">0</td>
-                  <td class="px-3 py-2">1</td>
-                  <td class="px-3 py-2 font-medium">Data Scientist</td>
-                  <td class="px-3 py-2">Cisco</td>
-                  <td class="px-3 py-2 bg-purple-950/20 text-purple-300 border-b border-purple-500/40">Bengaluru <span class="text-[9px] text-zinc-500 font-sans">(was "Bangalore")</span></td>
-                  <td class="px-3 py-2 bg-emerald-950/20 text-emerald-400 border-b border-emerald-500/40">Business Intelligence [Reconciled]</td>
-                  <td class="px-3 py-2">7-10 Yrs</td>
-                  <td class="px-3 py-2 bg-blue-950/20 text-blue-300 border-b border-blue-500/40 font-medium">₹18-24 LPA <span class="text-[9px] text-zinc-500 font-sans">(Imputed)</span></td>
-                </tr>
-                <tr class="hover:bg-surface-elevated/30">
-                  <td class="px-3 py-2 text-zinc-500">1</td>
-                  <td class="px-3 py-2">2</td>
-                  <td class="px-3 py-2 font-medium">Data Scientist</td>
-                  <td class="px-3 py-2">Caterpillar Inc</td>
-                  <td class="px-3 py-2 bg-purple-950/20 text-purple-300 border-b border-purple-500/40">Bengaluru <span class="text-[9px] text-zinc-500 font-sans">(was "Bangalore")</span></td>
-                  <td class="px-3 py-2 bg-emerald-950/20 text-emerald-400 border-b border-emerald-500/40">AI/ML/DL [Reconciled]</td>
-                  <td class="px-3 py-2">4-8 Yrs</td>
-                  <td class="px-3 py-2 bg-blue-950/20 text-blue-300 border-b border-blue-500/40 font-medium">₹15-20 LPA <span class="text-[9px] text-zinc-500 font-sans">(Imputed)</span></td>
-                </tr>
-                <tr class="hover:bg-surface-elevated/30">
-                  <td class="px-3 py-2 text-zinc-500">2</td>
-                  <td class="px-3 py-2">3</td>
-                  <td class="px-3 py-2 font-medium">Analytics Data Scientist</td>
-                  <td class="px-3 py-2">Foreign IT Consulting MNC</td>
-                  <td class="px-3 py-2 bg-purple-950/20 text-purple-300 border-b border-purple-500/40">Hyderabad <span class="text-[9px] text-zinc-500 font-sans">(was "hyderabad, chennai")</span></td>
-                  <td class="px-3 py-2 bg-emerald-950/20 text-emerald-400 border-b border-emerald-500/40">Data Science [Reconciled]</td>
-                  <td class="px-3 py-2">4-9 Yrs</td>
-                  <td class="px-3 py-2 bg-blue-950/20 text-blue-300 border-b border-blue-500/40 font-medium">₹22-28 LPA <span class="text-[9px] text-zinc-500 font-sans">(Imputed)</span></td>
-                </tr>
-                <tr class="hover:bg-surface-elevated/30">
-                  <td class="px-3 py-2 text-zinc-500">3</td>
-                  <td class="px-3 py-2">5</td>
-                  <td class="px-3 py-2 font-medium">Sr. AI Engineer</td>
-                  <td class="px-3 py-2">Fortune 500 Product MNC</td>
-                  <td class="px-3 py-2 bg-purple-950/20 text-purple-300 border-b border-purple-500/40">Pune <span class="text-[9px] text-zinc-500 font-sans">(was "pune, maharashtra")</span></td>
-                  <td class="px-3 py-2 bg-emerald-950/20 text-emerald-400 border-b border-emerald-500/40">AI/ML/DL [Reconciled]</td>
-                  <td class="px-3 py-2">5-10 Yrs</td>
-                  <td class="px-3 py-2 bg-blue-950/20 text-blue-300 border-b border-blue-500/40 font-medium">₹30-40 LPA <span class="text-[9px] text-zinc-500 font-sans">(Imputed)</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
+          <p class="text-base sm:text-lg text-[#a1a1a6] max-w-2xl leading-relaxed">
+            Profile messy CSVs locally, harmonize text variants with key-collision and phonetic clustering, run AST-sandboxed expressions, and verify every cell change in a side-by-side diff ledger before export.
+          </p>
         </div>
+
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-stretch xl:items-center gap-3 lg:justify-end">
+          <a href="/app" class="px-5 py-3 rounded-lg bg-[#ededed] hover:bg-white text-[#141415] text-sm font-medium ledger-transition inline-flex items-center justify-center space-x-2">
+            <span>Launch Studio</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a href="#studio" class="px-5 py-3 rounded-lg bg-[#232325] hover:bg-[#2b2b2e] text-[#ededed] border border-[rgba(237,237,237,0.08)] text-sm font-normal ledger-transition inline-flex items-center justify-center">
+            <span>Inspect Workbench</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- PRIMARY PRODUCT VISUAL: Live Diff & Profiling Ledger -->
+      <div class="bg-[#19191b] rounded-2xl border border-[rgba(237,237,237,0.08)] p-4 sm:p-6 space-y-5">
+
+        <!-- Ledger Coordinate Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[rgba(237,237,237,0.08)] gap-3 text-xs font-mono tabular-nums">
+          <div class="flex items-center space-x-3 text-[#a1a1a6]">
+            <span class="px-2 py-1 rounded bg-[#0f0f10] border border-[rgba(237,237,237,0.08)] text-[#ededed]">indian_tech_jobs_2026.csv</span>
+            <span class="text-[#85858b]">23,201 rows × 32 cols</span>
+          </div>
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="px-2 py-1 rounded bg-[#0f0f10] border border-[rgba(237,237,237,0.08)] text-[#85858b]">Step 0 → Step 3</span>
+            <span class="px-2 py-1 rounded bg-[#4cc38a]/10 border border-[#4cc38a]/25 text-[#4cc38a]">AST sandbox verified</span>
+          </div>
+        </div>
+
+        <!-- Studio Tab Strip (Line Icons, No Emojis) -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-medium text-[#a1a1a6]">
+          <span class="px-3 py-1.5 rounded-lg bg-[#232325] text-[#ededed] border border-[rgba(237,237,237,0.12)] inline-flex items-center space-x-2 shrink-0">
+            <svg class="w-4 h-4 text-[#3b82f6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+            <span>Quality &amp; Profiling</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.08)] inline-flex items-center space-x-2 shrink-0">
+            <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"/></svg>
+            <span>Facets &amp; Explore</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.08)] inline-flex items-center space-x-2 shrink-0">
+            <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/></svg>
+            <span>Clustering Studio</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.08)] inline-flex items-center space-x-2 shrink-0">
+            <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+            <span>Expression Engine</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.08)] inline-flex items-center space-x-2 shrink-0">
+            <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+            <span>Entity Reconcile</span>
+          </span>
+          <span class="px-3 py-1.5 rounded-lg bg-[#141415] border border-[rgba(237,237,237,0.08)] inline-flex items-center space-x-2 shrink-0">
+            <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            <span>Workflow &amp; Recipes</span>
+          </span>
+        </div>
+
+        <!-- Compact Metrics Row (Quiet Graphite, Tabular Figures) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
+          <div class="bg-[#141415] p-4 rounded-xl border border-[rgba(237,237,237,0.08)]">
+            <span class="text-xs text-[#85858b] block">Missing values resolved</span>
+            <span class="text-2xl font-medium text-[#ededed] font-mono mt-1 block">3,412</span>
+            <span class="text-xs text-[#a1a1a6] mt-1 block">Imputed via median / group</span>
+          </div>
+          <div class="bg-[#141415] p-4 rounded-xl border border-[rgba(237,237,237,0.08)]">
+            <span class="text-xs text-[#85858b] block">Text clusters merged</span>
+            <span class="text-2xl font-medium text-[#3b82f6] font-mono mt-1 block">38</span>
+            <span class="text-xs text-[#a1a1a6] mt-1 block">Bengaluru / Bangalore</span>
+          </div>
+          <div class="bg-[#141415] p-4 rounded-xl border border-[rgba(237,237,237,0.08)]">
+            <span class="text-xs text-[#85858b] block">Expression safety</span>
+            <span class="text-2xl font-medium text-[#ededed] font-mono mt-1 block">AST</span>
+            <span class="text-xs text-[#a1a1a6] mt-1 block">Zero eval or exec calls</span>
+          </div>
+          <div class="bg-[#141415] p-4 rounded-xl border border-[rgba(237,237,237,0.08)]">
+            <span class="text-xs text-[#85858b] block">Verification suite</span>
+            <span class="text-2xl font-medium text-[#4cc38a] font-mono mt-1 block">351</span>
+            <span class="text-xs text-[#a1a1a6] mt-1 block">Unit &amp; API checks passing</span>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Visual Diff Ledger -->
+        <div class="overflow-x-auto rounded-xl border border-[rgba(237,237,237,0.08)] font-mono text-xs tabular-nums">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-[#0f0f10] text-[#85858b] border-b border-[rgba(237,237,237,0.08)]">
+              <tr>
+                <th class="px-4 py-3 font-medium">Row</th>
+                <th class="px-4 py-3 font-medium text-[#a1a1a6]">job_id</th>
+                <th class="px-4 py-3 font-medium text-[#a1a1a6]">job_title</th>
+                <th class="px-4 py-3 font-medium text-[#a1a1a6]">company_name</th>
+                <th class="px-4 py-3 font-medium text-[#a1a1a6]">location (clustered)</th>
+                <th class="px-4 py-3 font-medium text-[#a1a1a6]">role_category (reconciled)</th>
+                <th class="px-4 py-3 font-medium text-[#a1a1a6]">experience_raw</th>
+                <th class="px-4 py-3 font-medium text-[#a1a1a6]">salary_raw</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[rgba(237,237,237,0.08)] text-[#ededed] bg-[#141415]">
+              <tr class="hover:bg-[#19191b] ledger-transition">
+                <td class="px-4 py-3 text-[#85858b]">0</td>
+                <td class="px-4 py-3">1</td>
+                <td class="px-4 py-3">Data Scientist</td>
+                <td class="px-4 py-3">Cisco</td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">Bengaluru <span class="text-[#85858b] font-sans ml-1">was "Bangalore"</span></td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">Business Intelligence</td>
+                <td class="px-4 py-3">7-10 Yrs</td>
+                <td class="px-4 py-3 bg-[#3b82f6]/10 text-[#93c5fd] border-l-2 border-[#3b82f6]">₹18-24 LPA <span class="text-[#85858b] font-sans ml-1">imputed</span></td>
+              </tr>
+              <tr class="hover:bg-[#19191b] ledger-transition">
+                <td class="px-4 py-3 text-[#85858b]">1</td>
+                <td class="px-4 py-3">2</td>
+                <td class="px-4 py-3">Data Scientist</td>
+                <td class="px-4 py-3">Caterpillar Inc</td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">Bengaluru <span class="text-[#85858b] font-sans ml-1">was "Bangalore"</span></td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">AI/ML/DL</td>
+                <td class="px-4 py-3">4-8 Yrs</td>
+                <td class="px-4 py-3 bg-[#3b82f6]/10 text-[#93c5fd] border-l-2 border-[#3b82f6]">₹15-20 LPA <span class="text-[#85858b] font-sans ml-1">imputed</span></td>
+              </tr>
+              <tr class="hover:bg-[#19191b] ledger-transition">
+                <td class="px-4 py-3 text-[#85858b]">2</td>
+                <td class="px-4 py-3">3</td>
+                <td class="px-4 py-3">Analytics Data Scientist</td>
+                <td class="px-4 py-3">Foreign IT Consulting MNC</td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">Hyderabad <span class="text-[#85858b] font-sans ml-1">was "hyderabad, chennai"</span></td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">Data Science</td>
+                <td class="px-4 py-3">4-9 Yrs</td>
+                <td class="px-4 py-3 bg-[#3b82f6]/10 text-[#93c5fd] border-l-2 border-[#3b82f6]">₹22-28 LPA <span class="text-[#85858b] font-sans ml-1">imputed</span></td>
+              </tr>
+              <tr class="hover:bg-[#19191b] ledger-transition">
+                <td class="px-4 py-3 text-[#85858b]">3</td>
+                <td class="px-4 py-3">5</td>
+                <td class="px-4 py-3">Sr. AI Engineer</td>
+                <td class="px-4 py-3">Fortune 500 Product MNC</td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">Pune <span class="text-[#85858b] font-sans ml-1">was "pune, maharashtra"</span></td>
+                <td class="px-4 py-3 bg-[#4cc38a]/10 text-[#4cc38a] border-l-2 border-[#4cc38a]">AI/ML/DL</td>
+                <td class="px-4 py-3">5-10 Yrs</td>
+                <td class="px-4 py-3 bg-[#3b82f6]/10 text-[#93c5fd] border-l-2 border-[#3b82f6]">₹30-40 LPA <span class="text-[#85858b] font-sans ml-1">imputed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
       </div>
 
     </section>
 
     <!-- DATAREFINE STUDIO SECTION -->
-    <section id="studio" class="border-t border-surface-border bg-gradient-to-b from-surface-card/60 to-surface-base py-16 sm:py-24">
+    <section id="studio" class="border-t border-[rgba(237,237,237,0.08)] bg-[#0f0f10] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        
-        <div class="text-center space-y-3 max-w-3xl mx-auto">
-          <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-[11px] font-mono bg-blue-950/40 text-blue-400 border border-blue-800/40">
-            <span>DataRefine Studio Engine</span>
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Advanced Data Refinement Capabilities
+
+        <div class="max-w-2xl space-y-3">
+          <span class="text-xs font-mono text-[#3b82f6]">DataRefine Studio</span>
+          <h2 class="text-2xl sm:text-4xl font-medium text-[#ededed] tracking-[-0.02em]">
+            Six inspection and transformation modules
           </h2>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Enterprise data preparation engineered natively in Python: high-precision clustering, multi-column facets, secure sandboxed expressions, entity reconciliation, and deterministic pipeline replay.
+          <p class="text-sm text-[#a1a1a6] leading-relaxed">
+            Built natively in Python for high-precision clustering, multi-column faceting, sandboxed expressions, entity reconciliation, and deterministic pipeline replay.
           </p>
         </div>
 
-        <!-- 6-Pillar Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          
-          <!-- Pillar 1: Clustering & Harmonization Studio -->
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-4 hover:border-purple-500/40 transition flex flex-col justify-between">
+        <!-- 6-Pillar Grid (Quiet Graphite Chrome, Unified Hairlines) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] p-6 space-y-4 ledger-transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-purple-950/50 border border-purple-800/40 flex items-center justify-center text-purple-400">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              <div class="flex items-center space-x-2.5 text-[#ededed]">
+                <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
                 </svg>
+                <h3 class="text-sm font-semibold">Clustering &amp; Harmonization</h3>
               </div>
-              <h3 class="text-sm font-semibold text-white">Clustering & Harmonization Studio</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed">
-                Detect typographical misspellings, casing drift, and variant representations across categorical text without exposing raw data to external services.
+              <p class="text-xs text-[#a1a1a6] leading-relaxed">
+                Detect typographical misspellings, casing drift, and variant labels across categorical text without exposing raw data externally.
               </p>
-              <ul class="text-[11px] text-zinc-400 space-y-1 font-mono">
-                <li class="flex items-center space-x-1.5"><span class="text-purple-400">•</span> <span>Key-Collision: Fingerprint & N-Gram (2, 3)</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-purple-400">•</span> <span>Phonetic: Soundex & Metaphone</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-purple-400">•</span> <span>Edit-Distance: Levenshtein & Damerau-Levenshtein</span></li>
+              <ul class="text-xs text-[#a1a1a6] space-y-1.5 font-mono pt-1">
+                <li>Fingerprint &amp; N-Gram (2, 3)</li>
+                <li>Soundex &amp; Metaphone phonetics</li>
+                <li>Levenshtein &amp; Damerau distance</li>
               </ul>
             </div>
-            <div class="pt-3 border-t border-surface-border text-[11px] text-purple-300 font-mono">
-              Proposed Canonical Selection & Batch Merge
+            <div class="pt-3 border-t border-[rgba(237,237,237,0.08)] text-xs text-[#85858b] font-mono">
+              Canonical selection &amp; batch merge
             </div>
           </div>
 
-          <!-- Pillar 2: Multi-Column Facets & Exploration -->
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-4 hover:border-blue-500/40 transition flex flex-col justify-between">
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] p-6 space-y-4 ledger-transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-blue-950/50 border border-blue-800/40 flex items-center justify-center text-blue-400">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              <div class="flex items-center space-x-2.5 text-[#ededed]">
+                <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z" />
                 </svg>
+                <h3 class="text-sm font-semibold">Multi-Column Facets</h3>
               </div>
-              <h3 class="text-sm font-semibold text-white">Multi-Column Facets & Exploration</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed">
-                Explore large datasets with multi-dimensional faceting. Slice across multiple columns simultaneously with live frequency counts and distribution histograms.
+              <p class="text-xs text-[#a1a1a6] leading-relaxed">
+                Slice across multiple columns simultaneously with live frequency counts, binned histograms, and date timelines.
               </p>
-              <ul class="text-[11px] text-zinc-400 space-y-1 font-mono">
-                <li class="flex items-center space-x-1.5"><span class="text-blue-400">•</span> <span>Text Facet: Value counts & frequency %</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-blue-400">•</span> <span>Numeric Facet: Auto-binned histogram</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-blue-400">•</span> <span>Date Facet: Year & Month timeline distribution</span></li>
+              <ul class="text-xs text-[#a1a1a6] space-y-1.5 font-mono pt-1">
+                <li>Text facet frequency &amp; share</li>
+                <li>Numeric auto-binned histogram</li>
+                <li>Date year &amp; month distribution</li>
               </ul>
             </div>
-            <div class="pt-3 border-t border-surface-border text-[11px] text-blue-300 font-mono">
-              Live Filter Grid with Sorting & Search
+            <div class="pt-3 border-t border-[rgba(237,237,237,0.08)] text-xs text-[#85858b] font-mono">
+              Live filter grid with sorting &amp; search
             </div>
           </div>
 
-          <!-- Pillar 3: Safe AST-Sandboxed Expression Engine -->
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-4 hover:border-emerald-500/40 transition flex flex-col justify-between">
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] p-6 space-y-4 ledger-transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-emerald-950/50 border border-emerald-800/40 flex items-center justify-center text-emerald-400">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              <div class="flex items-center space-x-2.5 text-[#ededed]">
+                <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
                 </svg>
+                <h3 class="text-sm font-semibold">AST-Sandboxed Expressions</h3>
               </div>
-              <h3 class="text-sm font-semibold text-white">Safe AST-Sandboxed Expression Engine</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed">
-                Execute expressive data transformations safely. Evaluated through Python AST parse trees with zero arbitrary <code class="text-emerald-300">eval()</code> or <code class="text-emerald-300">exec()</code> risk.
+              <p class="text-xs text-[#a1a1a6] leading-relaxed">
+                Execute expressive data transformations through restricted Python AST parse trees with zero <code class="text-[#ededed]">eval()</code> or <code class="text-[#ededed]">exec()</code> risk.
               </p>
-              <ul class="text-[11px] text-zinc-400 space-y-1 font-mono">
-                <li class="flex items-center space-x-1.5"><span class="text-emerald-400">•</span> <span>String: <code class="text-zinc-200">value.trim().toTitlecase()</code></span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-emerald-400">•</span> <span>Conditional: <code class="text-zinc-200">if(value == 'N/A', null, value)</code></span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-emerald-400">•</span> <span>Cross-column: <code class="text-zinc-200">cells['first_name'] + ' ' + value</code></span></li>
+              <ul class="text-xs text-[#a1a1a6] space-y-1.5 font-mono pt-1">
+                <li><code class="text-[#ededed]">value.trim().toTitlecase()</code></li>
+                <li><code class="text-[#ededed]">if(value == 'N/A', null, value)</code></li>
+                <li><code class="text-[#ededed]">cells['first_name'] + ' ' + value</code></li>
               </ul>
             </div>
-            <div class="pt-3 border-t border-surface-border text-[11px] text-emerald-300 font-mono">
-              Instant Sample Preview Before Applying
+            <div class="pt-3 border-t border-[rgba(237,237,237,0.08)] text-xs text-[#85858b] font-mono">
+              Instant sample preview before applying
             </div>
           </div>
 
-          <!-- Pillar 4: Reference Entity Reconciliation -->
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-4 hover:border-cyan-500/40 transition flex flex-col justify-between">
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] p-6 space-y-4 ledger-transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-cyan-950/50 border border-cyan-800/40 flex items-center justify-center text-cyan-400">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              <div class="flex items-center space-x-2.5 text-[#ededed]">
+                <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
                 </svg>
+                <h3 class="text-sm font-semibold">Reference Entity Reconciliation</h3>
               </div>
-              <h3 class="text-sm font-semibold text-white">Reference Entity Reconciliation</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed">
+              <p class="text-xs text-[#a1a1a6] leading-relaxed">
                 Standardize ambiguous entity mentions against authoritative taxonomies and reference catalogs with configurable confidence thresholds.
               </p>
-              <ul class="text-[11px] text-zinc-400 space-y-1 font-mono">
-                <li class="flex items-center space-x-1.5"><span class="text-cyan-400">•</span> <span>Built-in: Countries (ISO-3166), US States</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-cyan-400">•</span> <span>Currencies (ISO-4217), Tech Roles</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-cyan-400">•</span> <span>Custom Reference CSV catalog upload</span></li>
+              <ul class="text-xs text-[#a1a1a6] space-y-1.5 font-mono pt-1">
+                <li>Countries (ISO-3166) &amp; US States</li>
+                <li>Currencies (ISO-4217) &amp; Tech Roles</li>
+                <li>Custom reference CSV catalog upload</li>
               </ul>
             </div>
-            <div class="pt-3 border-t border-surface-border text-[11px] text-cyan-300 font-mono">
-              Similarity Scoring & Human Candidate Approval
+            <div class="pt-3 border-t border-[rgba(237,237,237,0.08)] text-xs text-[#85858b] font-mono">
+              Similarity scoring &amp; candidate approval
             </div>
           </div>
 
-          <!-- Pillar 5: JSON Recipes & Workflow Replay -->
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-4 hover:border-amber-500/40 transition flex flex-col justify-between">
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] p-6 space-y-4 ledger-transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-amber-950/50 border border-amber-800/40 flex items-center justify-center text-amber-400">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              <div class="flex items-center space-x-2.5 text-[#ededed]">
+                <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
                 </svg>
+                <h3 class="text-sm font-semibold">JSON Recipes &amp; Replay</h3>
               </div>
-              <h3 class="text-sm font-semibold text-white">JSON Recipes & Workflow Replay</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed">
-                Export verified cleaning sequences as reusable DataRefine JSON recipes. Replay workflows across incoming dataset batches with schema validation.
+              <p class="text-xs text-[#a1a1a6] leading-relaxed">
+                Export verified cleaning sequences as reusable DataRefine JSON recipes and replay them across incoming dataset batches.
               </p>
-              <ul class="text-[11px] text-zinc-400 space-y-1 font-mono">
-                <li class="flex items-center space-x-1.5"><span class="text-amber-400">•</span> <span>Reusable DataRefine JSON recipe format</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-amber-400">•</span> <span>Deterministic batch pipeline execution</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-amber-400">•</span> <span>Automated schema compatibility verification</span></li>
+              <ul class="text-xs text-[#a1a1a6] space-y-1.5 font-mono pt-1">
+                <li>Portable JSON recipe format</li>
+                <li>Deterministic batch execution</li>
+                <li>Automated schema compatibility checks</li>
               </ul>
             </div>
-            <div class="pt-3 border-t border-surface-border text-[11px] text-amber-300 font-mono">
-              Portable Recipes & Repeatable Pipelines
+            <div class="pt-3 border-t border-[rgba(237,237,237,0.08)] text-xs text-[#85858b] font-mono">
+              Repeatable pipelines with schema validation
             </div>
           </div>
 
-          <!-- Pillar 6: State Versioning & Rollback -->
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-4 hover:border-emerald-500/40 transition flex flex-col justify-between">
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] hover:border-[rgba(237,237,237,0.16)] p-6 space-y-4 ledger-transition flex flex-col justify-between">
             <div class="space-y-3">
-              <div class="w-10 h-10 rounded-lg bg-emerald-950/50 border border-emerald-800/40 flex items-center justify-center text-emerald-400">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <div class="flex items-center space-x-2.5 text-[#ededed]">
+                <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
+                <h3 class="text-sm font-semibold">State Versioning &amp; Rollback</h3>
               </div>
-              <h3 class="text-sm font-semibold text-white">State Versioning & Rollback</h3>
-              <p class="text-xs text-zinc-400 leading-relaxed">
-                Every transformation generates an immutable state snapshot. Undo individual steps or jump back to any prior checkpoint with verified dataset integrity.
+              <p class="text-xs text-[#a1a1a6] leading-relaxed">
+                Every transformation records a Parquet state checkpoint. Undo individual steps or roll back to any prior checkpoint without overwriting source data.
               </p>
-              <ul class="text-[11px] text-zinc-400 space-y-1 font-mono">
-                <li class="flex items-center space-x-1.5"><span class="text-emerald-400">•</span> <span>Zero dataset overwrite guarantee</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-emerald-400">•</span> <span>Instant Undo / Redo linear stack</span></li>
-                <li class="flex items-center space-x-1.5"><span class="text-emerald-400">•</span> <span>Point-in-time rollback with diff validation</span></li>
+              <ul class="text-xs text-[#a1a1a6] space-y-1.5 font-mono pt-1">
+                <li>Zero source overwrite guarantee</li>
+                <li>Instant Undo / Redo linear stack</li>
+                <li>Point-in-time rollback with cell diff</li>
               </ul>
             </div>
-            <div class="pt-3 border-t border-surface-border text-[11px] text-emerald-300 font-mono">
-              Full Dataset Integrity Preserved
+            <div class="pt-3 border-t border-[rgba(237,237,237,0.08)] text-xs text-[#85858b] font-mono">
+              Full dataset integrity preserved
             </div>
           </div>
 
@@ -460,48 +470,48 @@
     </section>
 
     <!-- HOW IT WORKS SECTION -->
-    <section id="how-it-works" class="border-t border-surface-border bg-surface-card/40 py-16 sm:py-24">
+    <section id="how-it-works" class="border-t border-[rgba(237,237,237,0.08)] bg-[#141415] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        
-        <div class="text-center space-y-3 max-w-3xl mx-auto">
-          <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Workflow</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">How It Works</h2>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            A transparent engineering workflow combining interactive exploration with human verification and deterministic execution.
+
+        <div class="max-w-2xl space-y-3">
+          <span class="text-xs font-mono text-[#3b82f6]">Workflow</span>
+          <h2 class="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">Four deterministic stages</h2>
+          <p class="text-sm text-[#a1a1a6] leading-relaxed">
+            Interactive profiling paired with human approval and reversible Python execution.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-          
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-3 relative">
-            <span class="text-xs font-mono text-zinc-500 font-semibold">01</span>
-            <h3 class="text-sm font-semibold text-white">Upload & Profile</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Upload any CSV. DataRefine analyzes column schemas, type inference, missing value patterns, anomalies, and duplicates without sending raw rows off-premises.
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-3">
+            <span class="text-xs font-mono text-[#85858b] tabular-nums">01</span>
+            <h3 class="text-sm font-semibold text-[#ededed]">Upload &amp; Profile</h3>
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Upload any CSV. DataRefine analyzes column schemas, type inference, missingness patterns, anomalies, and duplicates locally.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-3 relative">
-            <span class="text-xs font-mono text-zinc-500 font-semibold">02</span>
-            <h3 class="text-sm font-semibold text-white">Explore & Cluster</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Slice multi-column facets, inspect value distributions, detect text misspellings with fingerprint clustering, and test expressions in real-time.
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-3">
+            <span class="text-xs font-mono text-[#85858b] tabular-nums">02</span>
+            <h3 class="text-sm font-semibold text-[#ededed]">Explore &amp; Cluster</h3>
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Slice multi-column facets, inspect distributions, detect text misspellings via fingerprint clustering, and test expressions live.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-3 relative">
-            <span class="text-xs font-mono text-zinc-500 font-semibold">03</span>
-            <h3 class="text-sm font-semibold text-white">Review & Approve</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Inspect explainable AI recommendations categorized into GREEN (Safe Repair), YELLOW (Needs Review), and RED (Destructive). You retain 100% control.
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-3">
+            <span class="text-xs font-mono text-[#85858b] tabular-nums">03</span>
+            <h3 class="text-sm font-semibold text-[#ededed]">Review &amp; Approve</h3>
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Inspect AI-proposed actions categorized into Safe Repair (Green), Needs Review (Yellow), and Destructive (Red).
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-3 relative">
-            <span class="text-xs font-mono text-zinc-500 font-semibold">04</span>
-            <h3 class="text-sm font-semibold text-white">Execute & Export</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Clean with Python determinism, verify changes via the Side-by-Side Visual Diff, and export cleaned CSVs, audit JSON, or Benchmark Evaluation reports.
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-3">
+            <span class="text-xs font-mono text-[#85858b] tabular-nums">04</span>
+            <h3 class="text-sm font-semibold text-[#ededed]">Execute &amp; Export</h3>
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Run vectorized Python actions, verify changes in the Visual Diff ledger, and export cleaned CSV, audit JSON, Python script, or recipe.
             </p>
           </div>
 
@@ -511,106 +521,106 @@
     </section>
 
     <!-- KEY FEATURES SECTION -->
-    <section id="features" class="border-t border-surface-border bg-surface-base py-16 sm:py-24">
+    <section id="features" class="border-t border-[rgba(237,237,237,0.08)] bg-[#0f0f10] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        
-        <div class="text-center space-y-3 max-w-3xl mx-auto">
-          <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Core Architecture</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Enterprise Data Quality Guarantees</h2>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Engineered to eliminate manual data-wrangling tedium while guaranteeing privacy, auditability, and absolute determinism.
+
+        <div class="max-w-2xl space-y-3">
+          <span class="text-xs font-mono text-[#3b82f6]">Architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">Safety and privacy guarantees</h2>
+          <p class="text-sm text-[#a1a1a6] leading-relaxed">
+            Built to eliminate manual wrangling while preserving privacy, auditability, and deterministic behavior.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-blue-400">🛡️</span>
-              <span>Zero Raw Data to External AI</span>
+
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+              <span>Zero raw data to external AI</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              A centralized outbound payload privacy gate strictly blocks CSV rows, personal records, and raw cell values. Gemini receives only allowlisted statistical summaries.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              An outbound payload gate strictly blocks CSV rows, personal records, and raw cell values. Models receive only allowlisted statistical metadata.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-emerald-400">⚙️</span>
-              <span>52 Predefined Deterministic Actions</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.149-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.772l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477M16.5 19.794l-.75-1.299M7.5 4.205L12 12"/></svg>
+              <span>52 deterministic actions</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Transformations execute using tested Pandas and Python routines. No arbitrary code, hallucinated scripts, or black-box mutations run against your dataset.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Transformations execute using tested Pandas and Python routines. No arbitrary code, hallucinated scripts, or black-box mutations run against your data.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-purple-400">🧩</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
               <span>DataRefine Clustering Studio</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Standard fingerprinting, n-gram collisions, phonetic Soundex/Metaphone, and Levenshtein distance metrics identify inconsistent categories automatically.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Standard fingerprinting, n-gram collisions, phonetic Soundex/Metaphone, and Levenshtein distance identify inconsistent categories automatically.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-yellow-400">🚦</span>
-              <span>3-Tier Safety Guardrails</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+              <span>3-tier safety guardrails</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              GREEN (Safe Repair) pre-checked, YELLOW (Needs Review) highlighted for inspection, and RED (Potentially Destructive) unchecked by default.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Green (Safe Repair) pre-checked, Yellow (Needs Review) highlighted for inspection, and Red (Destructive) unchecked by default.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-cyan-400">⚡</span>
-              <span>AST-Sandboxed Expression Engine</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+              <span>AST-sandboxed expression engine</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Express complex string, regex, date, and math transformations safely. Syntax trees are restricted to safe AST nodes, preventing unauthorized code execution.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Write string, regex, date, and math transformations safely. Syntax trees are restricted to allowlisted AST nodes.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-indigo-400">🔍</span>
-              <span>Side-by-Side Visual Diff & Benchmark Evaluation</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              <span>Side-by-Side Visual Diff &amp; Benchmark Evaluation</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Inspect exactly what changed cell by cell with color-coded diff highlights. Run automated Benchmark Evaluation against ground truth to verify precision and recall.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Inspect every modified cell with before-and-after hover tooltips and evaluate repairs against ground truth for precision and recall.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-red-400">↺</span>
-              <span>Audit History & Rollback</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3"/></svg>
+              <span>Audit history &amp; rollback</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
               Every operation records an immutable snapshot. Undo steps, redo operations, or jump back to any previous state with full data integrity.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-emerald-400">🚀</span>
-              <span>Zero-Action Clean Dataset Workflow</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Zero-action clean dataset workflow</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              If your dataset already satisfies quality criteria, DataRefine displays a clean verification status and allows direct export without forced modifications.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              If your dataset already satisfies quality criteria, DataRefine reports a clean verification status and allows direct export without forced edits.
             </p>
           </div>
 
-          <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-2">
-            <h3 class="text-sm font-semibold text-white flex items-center space-x-2">
-              <span class="text-blue-400">🧪</span>
-              <span>186 Automated Unit & API Tests</span>
+          <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-2">
+            <h3 class="text-sm font-semibold text-[#ededed] flex items-center space-x-2">
+              <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>
+              <span>351 automated unit &amp; API tests</span>
             </h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Rigorous test-driven engineering covering clustering algorithms, AST security, facet calculations, entity reconciliation, AI privacy gates, and endpoints.
+            <p class="text-xs text-[#a1a1a6] leading-relaxed">
+              Verified across clustering algorithms, AST security, facet calculations, entity reconciliation, AI privacy gates, and FastAPI endpoints.
             </p>
           </div>
 
@@ -620,229 +630,231 @@
     </section>
 
     <!-- SUPPORTED CLEANING OPERATIONS DIRECTORY -->
-    <section id="operations" class="border-t border-surface-border bg-surface-card/30 py-16 sm:py-24">
+    <section id="operations" class="border-t border-[rgba(237,237,237,0.08)] bg-[#141415] py-16 sm:py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
-        
-        <div class="text-center space-y-3 max-w-3xl mx-auto">
-          <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Deterministic Registry</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">52 Predefined Deterministic Operations</h2>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Every operation is registered in a strict Pydantic schema, deterministic in Python, and guarded against data corruption.
-          </p>
-        </div>
 
-        <!-- 3-Tier Legend -->
-        <div class="flex flex-wrap items-center justify-center gap-4 text-xs">
-          <div class="flex items-center space-x-2 bg-emerald-950/20 border border-emerald-800/40 px-3 py-1.5 rounded-lg text-emerald-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <span><strong>Safe Repair (Green):</strong> Checked by default; non-destructive formatting</span>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl space-y-3">
+            <span class="text-xs font-mono text-[#3b82f6]">Deterministic Registry</span>
+            <h2 class="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">52 predefined operations</h2>
+            <p class="text-sm text-[#a1a1a6] leading-relaxed">
+              Every operation is registered in a strict Pydantic schema, executed deterministically in Python, and classified by risk tier.
+            </p>
           </div>
-          <div class="flex items-center space-x-2 bg-yellow-950/20 border border-yellow-800/40 px-3 py-1.5 rounded-lg text-yellow-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500"></span>
-            <span><strong>Needs Review (Yellow):</strong> Unchecked; statistical inference or expressions</span>
-          </div>
-          <div class="flex items-center space-x-2 bg-red-950/20 border border-red-800/40 px-3 py-1.5 rounded-lg text-red-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-            <span><strong>Destructive (Red):</strong> Unchecked; discards columns or rows with confirmation</span>
+
+          <!-- 3-Tier Legend -->
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <div class="inline-flex items-center space-x-2 bg-[#19191b] border border-[rgba(237,237,237,0.08)] px-3 py-1.5 rounded-lg text-[#ededed]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span>
+              <span>Safe repair</span>
+            </div>
+            <div class="inline-flex items-center space-x-2 bg-[#19191b] border border-[rgba(237,237,237,0.08)] px-3 py-1.5 rounded-lg text-[#ededed]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span>
+              <span>Needs review</span>
+            </div>
+            <div class="inline-flex items-center space-x-2 bg-[#19191b] border border-[rgba(237,237,237,0.08)] px-3 py-1.5 rounded-lg text-[#ededed]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#e5484d]"></span>
+              <span>Destructive</span>
+            </div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
-          
+
           <!-- Category 1: Text Cleaning & Normalization -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">Text Cleaning</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-zinc-400 border border-surface-border">8 Actions</span>
+              <span class="font-semibold text-[#ededed]">Text Cleaning</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">8</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">trim_whitespace</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">remove_extra_spaces</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">standardize_case</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">normalize_whitespace</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">normalize_unicode</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">remove_html_tags</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">remove_special_characters</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">remove_non_printable</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>trim_whitespace</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_extra_spaces</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>standardize_case</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>normalize_whitespace</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>normalize_unicode</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_html_tags</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_special_characters</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_non_printable</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
             </ul>
           </div>
 
           <!-- Category 2: Dates, Numbers & Types -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">Dates & Numbers</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-zinc-400 border border-surface-border">8 Actions</span>
+              <span class="font-semibold text-[#ededed]">Dates &amp; Numbers</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">8</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">clean_phone_number</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">standardize_date_format</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">round_numeric</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">standardize_currency</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">convert_to_date</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">convert_to_numeric</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">convert_to_boolean</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">validate_date_range</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>clean_phone_number</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>standardize_date_format</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>round_numeric</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>standardize_currency</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>convert_to_date</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>convert_to_numeric</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>convert_to_boolean</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>validate_date_range</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
             </ul>
           </div>
 
           <!-- Category 3: Imputation & Missing Data -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">Imputation</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-zinc-400 border border-surface-border">8 Actions</span>
+              <span class="font-semibold text-[#ededed]">Imputation</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">8</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">impute_missing</code> (median/mean) <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">fill_with_constant</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">fill_with_forward_value</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">fill_with_backward_value</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">fill_with_group_median</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">fill_with_group_mode</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">replace_empty_strings</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">remove_invalid_values</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>impute_missing</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>fill_with_constant</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>fill_with_forward_value</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>fill_with_backward_value</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>fill_with_group_median</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>fill_with_group_mode</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>replace_empty_strings</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_invalid_values</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
             </ul>
           </div>
 
           <!-- Category 4: Outliers & Numerical Hygiene -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">Outliers & Numbers</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-zinc-400 border border-surface-border">4 Actions</span>
+              <span class="font-semibold text-[#ededed]">Outliers &amp; Numbers</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">4</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">clip_outliers</code> (IQR bounds) <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">handle_infinite_values</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">validate_numeric_ranges</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">replace_negative_values</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>clip_outliers</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>handle_infinite_values</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>validate_numeric_ranges</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>replace_negative_values</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
             </ul>
           </div>
 
           <!-- Category 5: Structuring & Pruning -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">Structuring & Pruning</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-zinc-400 border border-surface-border">8 Actions</span>
+              <span class="font-semibold text-[#ededed]">Structuring &amp; Pruning</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">8</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">normalize_column_names</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">reorder_columns</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">rename_column</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">extract_pattern</code> (regex) <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">remove_column</code> <span class="text-red-400 text-[10px]">🔴</span></li>
-              <li>• <code class="text-zinc-200">drop_missing_rows</code> <span class="text-red-400 text-[10px]">🔴</span></li>
-              <li>• <code class="text-zinc-200">drop_columns_by_threshold</code> <span class="text-red-400 text-[10px]">🔴</span></li>
-              <li>• <code class="text-zinc-200">remove_duplicates</code> <span class="text-emerald-400 text-[10px]">🟢</span> / <span class="text-red-400 text-[10px]">🔴</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>normalize_column_names</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>reorder_columns</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>rename_column</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>extract_pattern</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_column</span><span class="w-1.5 h-1.5 rounded-full bg-[#e5484d]"></span></li>
+              <li class="flex items-center justify-between"><span>drop_missing_rows</span><span class="w-1.5 h-1.5 rounded-full bg-[#e5484d]"></span></li>
+              <li class="flex items-center justify-between"><span>drop_columns_by_threshold</span><span class="w-1.5 h-1.5 rounded-full bg-[#e5484d]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_duplicates</span><span class="w-1.5 h-1.5 rounded-full bg-[#e5484d]"></span></li>
             </ul>
           </div>
 
           <!-- Category 6: DataRefine Studio Engine -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">DataRefine Studio</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-blue-400 border border-surface-border">4 Actions</span>
+              <span class="font-semibold text-[#ededed]">DataRefine Studio</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">4</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">merge_clusters</code> (Harmonize) <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">grel_transform</code> (AST Safe) <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">standardize_categories</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">map_values</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>merge_clusters</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>grel_transform</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>standardize_categories</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>map_values</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
             </ul>
           </div>
 
           <!-- Category 7: Entity Reconciliation -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">Entity Reconciliation</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-cyan-400 border border-surface-border">4 Actions</span>
+              <span class="font-semibold text-[#ededed]">Entity Reconciliation</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">4</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">reconcile_column</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">standardize_country_names</code> <span class="text-emerald-400 text-[10px]">🟢</span></li>
-              <li>• <code class="text-zinc-200">validate_url</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">validate_email</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>reconcile_column</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>standardize_country_names</span><span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span></li>
+              <li class="flex items-center justify-between"><span>validate_url</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>validate_email</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
             </ul>
           </div>
 
           <!-- Category 8: Extraction & Reshaping -->
-          <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-3">
+          <div class="bg-[#19191b] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-3">
             <div class="flex items-center justify-between">
-              <span class="font-semibold text-white">Extraction & Reshaping</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-zinc-400 border border-surface-border">8 Actions</span>
+              <span class="font-semibold text-[#ededed]">Extraction &amp; Reshaping</span>
+              <span class="text-xs font-mono text-[#85858b] tabular-nums">8</span>
             </div>
-            <ul class="space-y-1.5 text-zinc-400">
-              <li>• <code class="text-zinc-200">split_column</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">merge_columns</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">extract_email</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">extract_date_components</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">extract_numeric_values</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">convert_percentage</code> <span class="text-yellow-400 text-[10px]">🟡</span></li>
-              <li>• <code class="text-zinc-200">remove_empty_rows</code> <span class="text-red-400 text-[10px]">🔴</span></li>
-              <li>• <code class="text-zinc-200">deduplicate_by_columns</code> <span class="text-red-400 text-[10px]">🔴</span></li>
+            <ul class="space-y-1.5 text-[#a1a1a6] font-mono">
+              <li class="flex items-center justify-between"><span>split_column</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>merge_columns</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>extract_email</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>extract_date_components</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>extract_numeric_values</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>convert_percentage</span><span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span></li>
+              <li class="flex items-center justify-between"><span>remove_empty_rows</span><span class="w-1.5 h-1.5 rounded-full bg-[#e5484d]"></span></li>
+              <li class="flex items-center justify-between"><span>deduplicate_by_columns</span><span class="w-1.5 h-1.5 rounded-full bg-[#e5484d]"></span></li>
             </ul>
           </div>
 
         </div>
 
         <!-- Custom Ops Note -->
-        <div class="bg-surface-card rounded-xl border border-surface-border p-4 text-xs text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-4 text-xs text-[#a1a1a6] flex flex-col sm:flex-row items-center justify-between gap-3">
           <div class="flex items-center space-x-2">
-            <span class="text-blue-400 font-semibold">Interactive Studio Features:</span>
-            <span>Add any operation manually with <code class="text-zinc-200">+ Add Operation</code>, even if AI proposes zero fixes.</span>
+            <span class="text-[#ededed] font-medium">Manual operation builder:</span>
+            <span>Add any operation manually with <code class="text-[#ededed] font-mono">+ Add Operation</code>, even when automated planning proposes zero fixes.</span>
           </div>
-          <a href="/app" class="text-blue-400 hover:text-blue-300 font-medium underline shrink-0">Open Studio Workspace →</a>
+          <a href="/app" class="text-[#3b82f6] hover:text-[#60a5fa] font-medium shrink-0 ledger-transition">Open Studio Workspace →</a>
         </div>
 
       </div>
     </section>
 
     <!-- PRIVACY & SAFETY SECTION -->
-    <section id="privacy" class="border-t border-surface-border bg-surface-base py-16 sm:py-24">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
-        
-        <div class="space-y-3 text-center sm:text-left">
-          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400 font-mono">Zero Data Leakage Architecture</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Enterprise Privacy & Deterministic Safety</h2>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            DataRefine is architected from the ground up so sensitive customer records, financial rows, and identifiers never leave your network boundary.
+    <section id="privacy" class="border-t border-[rgba(237,237,237,0.08)] bg-[#0f0f10] py-16 sm:py-24">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+
+        <div class="space-y-3">
+          <span class="text-xs font-mono text-[#4cc38a]">Zero data leakage architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">Strict separation between metadata and raw rows</h2>
+          <p class="text-sm text-[#a1a1a6] leading-relaxed max-w-2xl">
+            DataRefine is architected so sensitive customer records, financial rows, and identifiers never leave your server boundary.
           </p>
         </div>
 
-        <div class="bg-surface-card rounded-xl border border-surface-border p-6 space-y-5 text-xs text-zinc-300 leading-relaxed">
+        <div class="bg-[#19191b] rounded-xl border border-[rgba(237,237,237,0.08)] p-6 space-y-5 text-xs text-[#a1a1a6] leading-relaxed">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            
-            <div class="bg-surface-elevated p-4 rounded-lg border border-surface-border space-y-2">
-              <span class="font-semibold text-emerald-400 flex items-center space-x-1.5">
-                <span>✓</span>
-                <span>Transmitted to AI (Sanitized Metadata Only)</span>
+
+            <div class="bg-[#141415] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-2">
+              <span class="font-semibold text-[#4cc38a] flex items-center space-x-2">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span>Transmitted to AI (sanitized metadata only)</span>
               </span>
-              <p class="text-zinc-400 leading-relaxed text-[11px]">
-                Column names, inferred data types, aggregate missingness percentages, anomaly category flags, and row counts. Validated strictly by <code class="text-zinc-200">validate_outbound_payload()</code> before any network egress.
+              <p class="text-[#a1a1a6] leading-relaxed text-xs">
+                Column names, inferred data types, aggregate missingness percentages, anomaly category flags, and row counts. Validated strictly by <code class="text-[#ededed] font-mono">validate_outbound_payload()</code> before any network egress.
               </p>
             </div>
 
-            <div class="bg-surface-elevated p-4 rounded-lg border border-surface-border space-y-2">
-              <span class="font-semibold text-blue-400 flex items-center space-x-1.5">
-                <span>🛡️</span>
-                <span>Kept Strictly Local (Never Sent to AI)</span>
+            <div class="bg-[#141415] p-5 rounded-xl border border-[rgba(237,237,237,0.08)] space-y-2">
+              <span class="font-semibold text-[#ededed] flex items-center space-x-2">
+                <svg class="w-4 h-4 text-[#3b82f6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                <span>Kept strictly local (never sent to AI)</span>
               </span>
-              <p class="text-zinc-400 leading-relaxed text-[11px]">
+              <p class="text-[#a1a1a6] leading-relaxed text-xs">
                 Raw CSV files, cell values, row samples, customer names, emails, addresses, financial figures, and unique IDs. Transformations execute locally via deterministic Python routines.
               </p>
             </div>
 
           </div>
 
-          <div class="pt-4 border-t border-surface-border grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-zinc-400">
+          <div class="pt-4 border-t border-[rgba(237,237,237,0.08)] grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#a1a1a6]">
             <div>
-              <span class="text-white font-medium block">Deterministic Actions:</span>
+              <span class="text-[#ededed] font-medium block mb-1">Deterministic actions</span>
               No hallucinated scripts or arbitrary code execution.
             </div>
             <div>
-              <span class="text-white font-medium block">AST Sandboxing:</span>
+              <span class="text-[#ededed] font-medium block mb-1">AST sandboxing</span>
               Expressions evaluated via restricted AST node whitelists.
             </div>
             <div>
-              <span class="text-white font-medium block">Total Auditability:</span>
+              <span class="text-[#ededed] font-medium block mb-1">Total auditability</span>
               Step-by-step undo, redo, and point-in-time state rollback.
             </div>
           </div>
@@ -852,52 +864,56 @@
     </section>
 
     <!-- FINAL CALL TO ACTION -->
-    <section class="border-t border-surface-border bg-gradient-to-b from-surface-card/60 to-surface-base py-16 text-center space-y-5">
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Ready to prepare production-grade data?</h2>
-      <p class="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto">
-        Profile your dataset, explore multi-column facets, detect phonetic clusters, and automate deterministic cleaning pipelines with confidence.
-      </p>
-      <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="/app" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition shadow-sm inline-flex items-center space-x-2">
-          <span>Start Cleaning Now</span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-          </svg>
-        </a>
-        <a href="https://github.com/Ok-Sanjeev/datarefine" target="_blank" class="px-5 py-3 rounded-lg bg-surface-elevated hover:bg-zinc-800 text-zinc-300 border border-surface-border text-xs font-medium transition inline-flex items-center space-x-2">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-          <span>Star on GitHub</span>
-        </a>
+    <section class="border-t border-[rgba(237,237,237,0.08)] bg-[#141415] py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <h2 class="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-[-0.02em]">Ready to inspect and clean your dataset</h2>
+          <p class="text-sm text-[#a1a1a6]">
+            Profile schemas, explore multi-column facets, cluster variants, and verify every cell change before export.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <a href="/app" class="px-5 py-3 rounded-lg bg-[#ededed] hover:bg-white text-[#141415] text-sm font-medium ledger-transition inline-flex items-center justify-center space-x-2">
+            <span>Start Cleaning Now</span>
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a href="https://github.com/Ok-Sanjeev/datarefine" target="_blank" class="px-5 py-3 rounded-lg bg-[#232325] hover:bg-[#2b2b2e] text-[#ededed] border border-[rgba(237,237,237,0.08)] text-sm font-normal ledger-transition inline-flex items-center justify-center space-x-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            <span>Star on GitHub</span>
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
   <!-- PUBLIC FOOTER -->
-  <footer class="border-t border-surface-border bg-surface-card py-10">
+  <footer class="border-t border-[rgba(237,237,237,0.08)] bg-[#0f0f10] py-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-      
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#85858b]">
         <div class="flex items-center space-x-3">
-          <span class="font-semibold text-zinc-300">DataRefine</span>
+          <span class="font-semibold text-[#ededed]">DataRefine</span>
           <span>·</span>
-          <span>AI Data Cleaner & Data Refinement Platform</span>
+          <span>AI Data Cleaner &amp; Data Refinement Platform</span>
         </div>
 
-        <div class="flex items-center space-x-6 text-zinc-400">
-          <a href="https://github.com/Ok-Sanjeev/datarefine" target="_blank" class="hover:text-zinc-200 transition">GitHub</a>
-          <a href="/docs" target="_blank" class="hover:text-zinc-200 transition">API Documentation</a>
-          <a href="/app" class="hover:text-zinc-200 transition">DataRefine Studio</a>
-          <a href="#privacy" class="hover:text-zinc-200 transition">Privacy & Safety</a>
+        <div class="flex items-center space-x-6 text-[#a1a1a6]">
+          <a href="https://github.com/Ok-Sanjeev/datarefine" target="_blank" class="hover:text-[#ededed] ledger-transition">GitHub</a>
+          <a href="/docs" target="_blank" class="hover:text-[#ededed] ledger-transition">API Documentation</a>
+          <a href="/app" class="hover:text-[#ededed] ledger-transition">DataRefine Studio</a>
+          <a href="#privacy" class="hover:text-[#ededed] ledger-transition">Privacy &amp; Safety</a>
         </div>
       </div>
 
-      <div class="pt-4 border-t border-surface-border/50 text-[11px] text-zinc-500 leading-relaxed flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="pt-4 border-t border-[rgba(237,237,237,0.08)] text-xs text-[#85858b] leading-relaxed flex flex-col md:flex-row justify-between items-center gap-3">
         <p>
-          DataRefine — Enterprise data quality, profiling, and deterministic refinement. Open-source under the MIT License.
+          DataRefine — Deterministic data quality, profiling, and refinement. Open-source under the MIT License.
         </p>
-        <p class="shrink-0 font-mono text-zinc-600">
-          Crafted by <a href="https://github.com/Ok-Sanjeev" target="_blank" class="text-zinc-400 hover:text-zinc-300 underline">@Ok-Sanjeev</a>
+        <p class="shrink-0 font-mono text-[#85858b]">
+          Crafted by <a href="https://github.com/Ok-Sanjeev" target="_blank" class="text-[#a1a1a6] hover:text-[#ededed] underline ledger-transition">@Ok-Sanjeev</a>
         </p>
       </div>
 

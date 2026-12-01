@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataRefine Studio — AI-Powered Data Preparation & Quality Platform</title>
-  <meta name="description" content="DataRefine Studio: Industrial data wrangling, deep profiling, faceted exploration, clustering, and deterministic transformations with complete user control.">
+  <title>DataRefine Studio — Deterministic Data Preparation &amp; Quality Workbench</title>
+  <meta name="description" content="DataRefine Studio: Deterministic data wrangling, deep profiling, faceted exploration, clustering, and cell-level diff auditing.">
 
   <!-- Favicon: Precision Grid Mark -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2308090d'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h16M13 7v18M19 7v18' stroke='%233b82f6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141415'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h16M13 7v18M19 7v18' stroke='%233b82f6' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,63 +18,73 @@
         extend: {
           colors: {
             surface: {
-              base: '#08090d',
-              card: '#0f121a',
-              elevated: '#151923',
-              border: '#1c2230',
-              borderMuted: '#2a3347'
+              deepest: '#0f0f10',
+              base: '#141415',
+              card: '#19191b',
+              elevated: '#232325',
+              border: 'rgba(237, 237, 237, 0.08)',
+              borderMuted: 'rgba(237, 237, 237, 0.14)'
             },
             accent: {
-              DEFAULT: '#2563eb',
-              hover: '#1d4ed8',
-              subtle: 'rgba(37, 99, 235, 0.1)'
+              DEFAULT: '#3b82f6',
+              hover: '#2563eb',
+              subtle: 'rgba(59, 130, 246, 0.12)'
             }
           },
           fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'monospace']
+            sans: ['"IBM Plex Sans"', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'SFMono-Regular', 'Menlo', 'monospace']
           }
         }
       }
     }
   </script>
 
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <!-- Google Fonts: IBM Plex Sans & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <style>
+    :root {
+      --ease-out-ledger: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     html, body {
       max-width: 100vw;
       overflow-x: hidden;
     }
     body {
-      background-color: #08090d;
-      color: #e4e4e7;
-      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      background-color: #141415;
+      color: #ededed;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #08090d; }
-    ::-webkit-scrollbar-thumb { background: #1c2230; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #2a3347; }
+    ::-webkit-scrollbar-track { background: #141415; }
+    ::-webkit-scrollbar-thumb { background: #2b2b2e; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3a3a3f; }
 
     .cell-modified {
-      background-color: rgba(16, 185, 129, 0.12) !important;
-      color: #34d399 !important;
+      background-color: rgba(76, 195, 138, 0.12) !important;
+      color: #4cc38a !important;
       font-weight: 500;
-      border-left: 2px solid #10b981 !important;
+      border-left: 2px solid #4cc38a !important;
     }
     .cell-dropped {
-      background-color: rgba(239, 68, 68, 0.12) !important;
-      color: #f87171 !important;
+      background-color: rgba(229, 72, 77, 0.12) !important;
+      color: #e5484d !important;
       text-decoration: line-through;
     }
 
     .dropzone-active {
       border-color: #3b82f6 !important;
-      background-color: rgba(37, 99, 235, 0.08) !important;
+      background-color: rgba(59, 130, 246, 0.08) !important;
     }
 
     @keyframes pulse-subtle {
@@ -86,61 +96,61 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600/30 selection:text-blue-200 overflow-x-hidden">
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#3b82f6]/25 selection:text-[#ededed] overflow-x-hidden">
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed top-4 right-4 z-50 px-4 py-2.5 rounded-lg shadow-xl text-xs font-medium transition-all duration-200 transform translate-y-[-50px] opacity-0 flex items-center space-x-2.5 pointer-events-none border"></div>
+  <div id="toast" class="fixed top-4 right-4 z-50 px-4 py-2.5 rounded-lg text-xs font-medium transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] transform translate-y-[-50px] opacity-0 flex items-center space-x-2.5 pointer-events-none border"></div>
 
   <!-- FREE INSTANCE COLD-START WAKE-UP INDICATOR -->
-  <div id="cold-start-banner" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full shadow-2xl text-[11px] font-medium transition-all duration-300 opacity-0 pointer-events-none bg-blue-950/90 text-blue-200 border border-blue-700/60 backdrop-blur-md flex items-center space-x-2">
-    <span class="w-2 h-2 rounded-full bg-blue-400 animate-ping"></span>
+  <div id="cold-start-banner" class="fixed top-16 left-1/2 transform -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] opacity-0 pointer-events-none bg-[#19191b] text-[#ededed] border border-[rgba(237,237,237,0.14)] flex items-center space-x-2">
+    <span class="w-2 h-2 rounded-full bg-[#3b82f6]"></span>
     <span id="cold-start-banner-text">Connecting to server (free instance waking up, ~45s)...</span>
   </div>
 
   <!-- TOP WORKSPACE BAR -->
-  <header class="bg-surface-card/90 backdrop-blur-md border-b border-surface-border sticky top-0 z-40 w-full overflow-hidden">
+  <header class="bg-surface-card border-b border-surface-border sticky top-0 z-40 w-full overflow-hidden">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between min-w-0">
       
       <!-- Brand & Link to Homepage -->
       <div class="flex items-center space-x-2 sm:space-x-3 shrink-0">
         <a href="/" class="flex items-center space-x-2 group" title="Return to DataRefine Homepage">
-          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-blue-500 shrink-0 group-hover:text-blue-400 transition" viewBox="0 0 32 32" fill="none" stroke="currentColor">
-            <rect width="32" height="32" rx="6" fill="#151923" stroke="#1c2230" stroke-width="1"/>
-            <path d="M8 11h16M8 16h16M8 21h16M13 8v16M19 8v16" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/>
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="6" fill="#232325" stroke="rgba(237,237,237,0.12)" stroke-width="1"/>
+            <path d="M8 11h16M8 16h16M8 21h16M13 8v16M19 8v16" stroke="#3b82f6" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
-          <span class="text-sm font-semibold tracking-tight text-white group-hover:text-zinc-200 transition">DataRefine</span>
+          <span class="text-sm font-semibold tracking-tight text-[#ededed] group-hover:text-white transition-colors">DataRefine</span>
         </a>
-        <span class="text-[11px] text-zinc-600 hidden sm:inline">/</span>
-        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-zinc-300 border border-surface-border hidden sm:inline">DataRefine Studio</span>
+        <span class="text-xs text-[#85858b] hidden sm:inline">/</span>
+        <span class="text-xs font-mono px-2 py-0.5 rounded bg-surface-elevated text-[#a1a1a6] border border-surface-border hidden sm:inline">DataRefine Studio</span>
       </div>
 
       <!-- Action & Meta Bar -->
       <div class="flex items-center space-x-1 sm:space-x-2.5 shrink-0 min-w-0">
         
         <!-- Active Session Badge (Dynamic) -->
-        <div id="session-badge" class="hidden xl:flex items-center space-x-1.5 text-xs font-mono text-zinc-400 bg-surface-elevated px-2.5 py-1 rounded-md border border-surface-border shrink-0">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <div id="session-badge" class="hidden xl:flex items-center space-x-1.5 text-xs font-mono text-[#a1a1a6] bg-surface-elevated px-2.5 py-1 rounded-md border border-surface-border shrink-0 tabular-nums">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4cc38a]"></span>
           <span>Session:</span>
-          <span id="current-session-id" class="text-zinc-200 font-semibold truncate max-w-[120px]">-</span>
+          <span id="current-session-id" class="text-[#ededed] font-medium truncate max-w-[120px]">-</span>
         </div>
 
         <!-- Demo Mode Badge for Unauthenticated Visitors -->
-        <div id="demo-mode-badge" onclick="openAuthModal('login')" class="flex items-center space-x-1.5 text-xs font-mono text-amber-300 bg-amber-950/40 border border-amber-800/50 px-2 sm:px-2.5 py-1 rounded-md cursor-pointer hover:bg-amber-900/40 transition shrink-0" title="You are in Guest Demo Mode (10MB limit). Click to sign in or register for persistent sessions and 50MB uploads.">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <div id="demo-mode-badge" onclick="openAuthModal('login')" class="flex items-center space-x-1.5 text-xs font-mono text-[#eab308] bg-[#eab308]/10 border border-[#eab308]/25 px-2 sm:px-2.5 py-1 rounded-md cursor-pointer hover:bg-[#eab308]/15 transition-colors shrink-0" title="You are in Guest Demo Mode (10MB limit). Click to sign in or register for persistent sessions and 50MB uploads.">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#eab308]"></span>
           <span>Demo Mode</span>
-          <span class="hidden xl:inline text-[10px] text-amber-400/80">(10MB limit)</span>
+          <span class="hidden xl:inline text-xs text-[#eab308]/80">(10MB limit)</span>
         </div>
 
         <!-- Quick Tour Onboarding Button -->
-        <button id="btn-quick-tour" onclick="openOnboardingModal()" class="px-2 sm:px-2.5 py-1 rounded text-xs text-blue-400 hover:text-blue-300 bg-blue-950/40 hover:bg-blue-900/40 transition border border-blue-800/50 flex items-center space-x-1 shrink-0" title="Interactive Quick Tour: How DataRefine Works">
-          <svg class="w-3.5 h-3.5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <button id="btn-quick-tour" onclick="openOnboardingModal()" class="px-2 sm:px-2.5 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] bg-surface-elevated hover:bg-[#2b2b2e] transition-colors border border-surface-border flex items-center space-x-1.5 shrink-0" title="Interactive Quick Tour: How DataRefine Works">
+          <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <span class="hidden sm:inline">Quick Tour</span>
         </button>
 
         <!-- Documentation Link -->
-        <a href="/docs" target="_blank" class="px-2.5 py-1 rounded text-xs text-zinc-400 hover:text-zinc-200 hover:bg-surface-elevated transition border border-transparent hover:border-surface-border hidden lg:inline-block">
+        <a href="/docs" target="_blank" class="px-2.5 py-1 rounded-md text-xs text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-elevated transition-colors border border-transparent hover:border-surface-border hidden lg:inline-block">
           API Docs
         </a>
 
@@ -185,13 +195,13 @@
   </header>
 
   <!-- WORKFLOW STEPPER BAR (Sleek Linear/Stripe style) -->
-  <div class="bg-surface-base/90 border-b border-surface-border sticky top-14 z-30 backdrop-blur-sm">
+  <div class="bg-surface-base/90 border-b border-surface-border sticky top-14 z-30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <nav class="flex items-center space-x-2 sm:space-x-4 py-2.5 overflow-x-auto text-xs font-medium">
         
         <!-- Step 1 Button -->
         <button onclick="goToStep(1)" id="step-btn-1" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition text-white bg-surface-card border border-surface-border shadow-sm shrink-0 whitespace-nowrap">
-          <span class="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold" id="step-num-1">1</span>
+          <span class="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold" id="step-num-1">1</span>
           <span>Upload & Profile</span>
         </button>
 
@@ -199,7 +209,7 @@
 
         <!-- Step 2 Button -->
         <button onclick="goToStep(2)" id="step-btn-2" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition text-zinc-400 hover:text-zinc-200 hover:bg-surface-card border border-transparent shrink-0 whitespace-nowrap">
-          <span class="w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-[10px] font-bold" id="step-num-2">2</span>
+          <span class="w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-xs font-semibold" id="step-num-2">2</span>
           <span>Review & Clean</span>
         </button>
 
@@ -207,7 +217,7 @@
 
         <!-- Step 3 Button -->
         <button onclick="goToStep(3)" id="step-btn-3" class="flex items-center space-x-2 py-1.5 px-3 rounded-lg transition text-zinc-400 hover:text-zinc-200 hover:bg-surface-card border border-transparent shrink-0 whitespace-nowrap">
-          <span class="w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-[10px] font-bold" id="step-num-3">3</span>
+          <span class="w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-xs font-semibold" id="step-num-3">3</span>
           <span>Results & Export</span>
         </button>
 
@@ -231,7 +241,7 @@
             <h2 class="text-base font-semibold text-white">Import & Profile Dataset</h2>
             <p class="text-xs text-zinc-400 mt-0.5">Upload a CSV file for deep structural profiling, type inference, missing value detection, and anomaly classification.</p>
           </div>
-          <div class="flex items-center space-x-2 text-[11px] font-mono text-zinc-500">
+          <div class="flex items-center space-x-2 text-xs font-mono text-zinc-500">
             <span class="px-2 py-0.5 rounded bg-surface-elevated border border-surface-border">Max: 50MB</span>
             <span class="px-2 py-0.5 rounded bg-surface-elevated border border-surface-border">UTF-8 / ASCII</span>
           </div>
@@ -250,7 +260,7 @@
           <p class="text-xs font-semibold text-zinc-200">
             <span class="text-blue-400 hover:underline">Click to browse</span> or drag and drop your CSV dataset here
           </p>
-          <p class="text-[11px] text-zinc-500 mt-1.5">Standard comma, semicolon, tab, or pipe-delimited CSV files</p>
+          <p class="text-xs text-zinc-500 mt-1.5">Standard comma, semicolon, tab, or pipe-delimited CSV files</p>
         </div>
 
         <!-- File Selected State Card -->
@@ -263,7 +273,7 @@
             </div>
             <div class="min-w-0">
               <p class="text-xs font-semibold text-zinc-100 truncate font-mono" id="selected-file-name">-</p>
-              <p class="text-[11px] text-zinc-500 mt-0.5" id="selected-file-size">-</p>
+              <p class="text-xs text-zinc-500 mt-0.5" id="selected-file-size">-</p>
             </div>
           </div>
 
@@ -284,10 +294,10 @@
         <div id="upload-progress-container" class="hidden space-y-2 bg-surface-elevated p-4 rounded-xl border border-surface-border">
           <div class="flex justify-between items-center text-xs font-mono">
             <span id="upload-progress-label" class="text-zinc-300 font-medium">Uploading dataset...</span>
-            <span id="upload-progress-pct" class="text-blue-400 font-bold">0%</span>
+            <span id="upload-progress-pct" class="text-blue-400 font-semibold">0%</span>
           </div>
           <div class="w-full h-2 bg-surface-card rounded-full overflow-hidden border border-surface-border">
-            <div id="upload-progress-bar" class="h-full bg-blue-600 transition-all duration-150 rounded-full" style="width: 0%"></div>
+            <div id="upload-progress-bar" class="h-full bg-blue-600 transition-colors duration-150 rounded-full" style="width: 0%"></div>
           </div>
         </div>
 
@@ -295,7 +305,7 @@
         <div class="pt-4 border-t border-surface-border space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-zinc-300">Or explore with a demonstration dataset</span>
-            <span class="text-[11px] text-zinc-500">Real-world messy data scenarios</span>
+            <span class="text-xs text-zinc-500">Real-world messy data scenarios</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -304,12 +314,12 @@
             <div onclick="selectSampleByName('indian_tech_jobs_2026.csv')" class="p-3.5 rounded-lg bg-surface-elevated hover:bg-surface-card border border-surface-border hover:border-blue-500/40 cursor-pointer transition space-y-2 group relative overflow-hidden">
               <div class="flex items-center justify-between">
                 <span class="font-medium text-zinc-200 group-hover:text-blue-400 transition font-mono">Tech Jobs Market</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-950/40 text-blue-300 border border-blue-800/50 font-mono font-semibold">23,201 rows</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-blue-950/40 text-blue-300 border border-blue-800/50 font-mono font-semibold">23,201 rows</span>
               </div>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">Real scraped tech hiring dataset (32 cols, 14 MB) with city clusters (Bengaluru/Bangalore), unstandardized salaries, and raw skills.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">Real scraped tech hiring dataset (32 cols, 14 MB) with city clusters (Bengaluru/Bangalore), unstandardized salaries, and raw skills.</p>
               <div class="flex items-center justify-between pt-1">
-                <span class="text-[11px] text-blue-400 font-medium inline-block">Load & Profile →</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 font-mono">REAL-WORLD</span>
+                <span class="text-xs text-blue-400 font-medium inline-block">Load & Profile →</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-400 font-mono">REAL-WORLD</span>
               </div>
             </div>
 
@@ -317,12 +327,12 @@
             <div onclick="selectSampleByName('ott_viewer_dropoff_retention_us_v1.0.csv')" class="p-3.5 rounded-lg bg-surface-elevated hover:bg-surface-card border border-surface-border hover:border-purple-500/40 cursor-pointer transition space-y-2 group relative overflow-hidden">
               <div class="flex items-center justify-between">
                 <span class="font-medium text-zinc-200 group-hover:text-purple-400 transition font-mono">OTT Viewer Retention</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-950/40 text-purple-300 border border-purple-800/50 font-mono font-semibold">33,171 rows</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-purple-950/40 text-purple-300 border border-purple-800/50 font-mono font-semibold">33,171 rows</span>
               </div>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">Real streaming platform telemetry (23 cols, 3.5 MB) across Netflix, Prime & Hulu with viewer drop-off probabilities and pacing scores.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">Real streaming platform telemetry (23 cols, 3.5 MB) across Netflix, Prime & Hulu with viewer drop-off probabilities and pacing scores.</p>
               <div class="flex items-center justify-between pt-1">
-                <span class="text-[11px] text-purple-400 font-medium inline-block">Load & Profile →</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 font-mono">REAL-WORLD</span>
+                <span class="text-xs text-purple-400 font-medium inline-block">Load & Profile →</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-purple-500/10 text-purple-400 font-mono">REAL-WORLD</span>
               </div>
             </div>
 
@@ -330,12 +340,12 @@
             <div onclick="selectSampleByName('Messy_Employee_dataset.csv')" class="p-3.5 rounded-lg bg-surface-elevated hover:bg-surface-card border border-surface-border hover:border-emerald-500/40 cursor-pointer transition space-y-2 group">
               <div class="flex items-center justify-between">
                 <span class="font-medium text-zinc-200 group-hover:text-emerald-400 transition font-mono">Employee Records</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/30 text-emerald-400 border border-emerald-900/40 font-mono">1,020 rows</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-emerald-950/30 text-emerald-400 border border-emerald-900/40 font-mono">1,020 rows</span>
               </div>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">Casing inconsistencies, missing department values, dirty phone numbers, and unparsed dates for rapid benchmark testing.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">Casing inconsistencies, missing department values, dirty phone numbers, and unparsed dates for rapid benchmark testing.</p>
               <div class="flex items-center justify-between pt-1">
-                <span class="text-[11px] text-emerald-400 font-medium inline-block">Load & Profile →</span>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">117 KB</span>
+                <span class="text-xs text-emerald-400 font-medium inline-block">Load & Profile →</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-400 font-mono">117 KB</span>
               </div>
             </div>
 
@@ -346,20 +356,20 @@
         <div id="first-time-explainer" class="pt-4 border-t border-surface-border">
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs text-zinc-400">
             <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-[10px] font-mono text-blue-400 font-semibold block">01 · DEEP PROFILING</span>
-              <p class="text-[11px] text-zinc-300">Detect delimiters, dtypes, null patterns, and statistical anomalies locally.</p>
+              <span class="text-xs font-mono text-blue-400 font-semibold block">01 · DEEP PROFILING</span>
+              <p class="text-xs text-zinc-300">Detect delimiters, dtypes, null patterns, and statistical anomalies locally.</p>
             </div>
             <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-[10px] font-mono text-purple-400 font-semibold block">02 · AI PLANNING</span>
-              <p class="text-[11px] text-zinc-300">Synthesizes targeted cleaning operations under strict zero-raw-data privacy.</p>
+              <span class="text-xs font-mono text-purple-400 font-semibold block">02 · AI PLANNING</span>
+              <p class="text-xs text-zinc-300">Synthesizes targeted cleaning operations under strict zero-raw-data privacy.</p>
             </div>
             <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-[10px] font-mono text-amber-400 font-semibold block">03 · 3-TIER REVIEW</span>
-              <p class="text-[11px] text-zinc-300">Inspect safe repairs, statistical reviews, and destructive actions with full control.</p>
+              <span class="text-xs font-mono text-amber-400 font-semibold block">03 · 3-TIER REVIEW</span>
+              <p class="text-xs text-zinc-300">Inspect safe repairs, statistical reviews, and destructive actions with full control.</p>
             </div>
             <div class="p-3 rounded-lg bg-surface-elevated/40 border border-surface-border space-y-1">
-              <span class="text-[10px] font-mono text-emerald-400 font-semibold block">04 · DETERMINISM</span>
-              <p class="text-[11px] text-zinc-300">Vectorized Python execution, side-by-side diffs, and rollback checkpoints.</p>
+              <span class="text-xs font-mono text-emerald-400 font-semibold block">04 · DETERMINISM</span>
+              <p class="text-xs text-zinc-300">Vectorized Python execution, side-by-side diffs, and rollback checkpoints.</p>
             </div>
           </div>
         </div>
@@ -384,24 +394,30 @@
       <div id="profile-results" class="hidden space-y-6 min-w-0 max-w-full">
         
         <!-- DataRefine Studio Toolbar -->
-        <div class="bg-surface-elevated/80 p-1.5 rounded-xl border border-surface-border flex items-center space-x-1.5 overflow-x-auto text-xs font-medium">
-          <button type="button" onclick="switchStudioTab('quality')" id="tab-btn-quality" class="px-3.5 py-1.5 rounded-lg bg-surface-card text-blue-400 border border-surface-border font-semibold flex items-center space-x-1.5 transition shrink-0 whitespace-nowrap">
-            <span>📊 Quality & Profiling</span>
+        <div class="bg-surface-elevated p-1.5 rounded-xl border border-surface-border flex items-center space-x-1 overflow-x-auto text-xs font-medium">
+          <button type="button" onclick="switchStudioTab('quality')" id="tab-btn-quality" class="px-2.5 py-1.5 rounded-lg bg-surface-card text-[#ededed] border border-surface-border font-medium flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#3b82f6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+            <span>Quality &amp; Profiling</span>
           </button>
-          <button type="button" onclick="switchStudioTab('facets')" id="tab-btn-facets" class="px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-surface-card flex items-center space-x-1.5 transition shrink-0 whitespace-nowrap">
-            <span>🔍 Facet & Explore</span>
+          <button type="button" onclick="switchStudioTab('facets')" id="tab-btn-facets" class="px-2.5 py-1.5 rounded-lg text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"/></svg>
+            <span>Facet &amp; Explore</span>
           </button>
-          <button type="button" onclick="switchStudioTab('clusters')" id="tab-btn-clusters" class="px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-surface-card flex items-center space-x-1.5 transition shrink-0 whitespace-nowrap">
-            <span>🧩 Clustering Studio</span>
+          <button type="button" onclick="switchStudioTab('clusters')" id="tab-btn-clusters" class="px-2.5 py-1.5 rounded-lg text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/></svg>
+            <span>Clustering Studio</span>
           </button>
-          <button type="button" onclick="switchStudioTab('grel')" id="tab-btn-grel" class="px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-surface-card flex items-center space-x-1.5 transition shrink-0 whitespace-nowrap">
-            <span>⚡ Expression Engine</span>
+          <button type="button" onclick="switchStudioTab('grel')" id="tab-btn-grel" class="px-2.5 py-1.5 rounded-lg text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/></svg>
+            <span>Expression Engine</span>
           </button>
-          <button type="button" onclick="switchStudioTab('reconcile')" id="tab-btn-reconcile" class="px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-surface-card flex items-center space-x-1.5 transition shrink-0 whitespace-nowrap">
-            <span>🌐 Entity Reconcile</span>
+          <button type="button" onclick="switchStudioTab('reconcile')" id="tab-btn-reconcile" class="px-2.5 py-1.5 rounded-lg text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/></svg>
+            <span>Entity Reconcile</span>
           </button>
-          <button type="button" onclick="switchStudioTab('recipe')" id="tab-btn-recipe" class="px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-surface-card flex items-center space-x-1.5 transition shrink-0 whitespace-nowrap">
-            <span>📜 Workflow & Recipes</span>
+          <button type="button" onclick="switchStudioTab('recipe')" id="tab-btn-recipe" class="px-2.5 py-1.5 rounded-lg text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap">
+            <svg class="w-4 h-4 text-[#85858b] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            <span>Workflow &amp; Recipes</span>
           </button>
         </div>
 
@@ -412,12 +428,12 @@
           <div class="bg-surface-card p-5 rounded-xl border border-surface-border space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-surface-border/60">
               <div class="flex items-center space-x-3 min-w-0">
-                <div class="w-10 h-10 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-mono font-bold text-sm shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-mono font-semibold text-sm shrink-0">
                   CSV
                 </div>
                 <div class="min-w-0">
                   <h3 class="text-sm font-semibold text-white font-mono truncate max-w-[260px] sm:max-w-md" id="profile-dataset-filename">-</h3>
-                  <div class="flex items-center space-x-2 text-[11px] text-zinc-400 font-mono mt-0.5 flex-wrap">
+                  <div class="flex items-center space-x-2 text-xs text-zinc-400 font-mono mt-0.5 flex-wrap">
                     <span id="profile-dataset-filesize">-</span>
                     <span>·</span>
                     <span id="profile-dataset-delimiter">Delimiter: ,</span>
@@ -430,10 +446,10 @@
               <!-- Health Score Index Pill -->
               <div class="flex items-center space-x-3 bg-surface-elevated px-4 py-2 rounded-xl border border-surface-border">
                 <div class="text-right">
-                  <span class="text-[10px] text-zinc-400 uppercase tracking-wider block font-medium">Data Health Index</span>
-                  <span class="text-base font-bold text-white font-mono" id="profile-health-score">--%</span>
+                  <span class="text-xs text-zinc-400 block font-medium">Data Health Index</span>
+                  <span class="text-base font-semibold text-white font-mono" id="profile-health-score">--%</span>
                 </div>
-                <div class="w-9 h-9 rounded-full bg-emerald-950/40 border border-emerald-600/40 text-emerald-400 flex items-center justify-center text-xs font-bold font-mono" id="profile-health-badge">
+                <div class="w-9 h-9 rounded-full bg-emerald-950/40 border border-emerald-600/40 text-emerald-400 flex items-center justify-center text-xs font-semibold font-mono" id="profile-health-badge">
                   ✓
                 </div>
               </div>
@@ -442,30 +458,30 @@
             <!-- 4 Metric Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="bg-surface-elevated p-3.5 rounded-lg border border-surface-border">
-                <span class="text-[11px] font-medium text-zinc-400">Total Rows</span>
-                <p class="text-xl font-semibold text-white font-mono mt-0.5" id="stat-rows">-</p>
-                <span class="text-[10px] text-zinc-500" id="stat-rows-sub">Records profiled</span>
+                <span class="text-xs font-medium text-zinc-400">Total Rows</span>
+                <p class="text-xl font-semibold text-white font-mono tabular-nums mt-0.5" id="stat-rows">-</p>
+                <span class="text-xs text-zinc-500" id="stat-rows-sub">Records profiled</span>
               </div>
               <div class="bg-surface-elevated p-3.5 rounded-lg border border-surface-border">
-                <span class="text-[11px] font-medium text-zinc-400">Total Columns</span>
-                <p class="text-xl font-semibold text-white font-mono mt-0.5" id="stat-cols">-</p>
-                <span class="text-[10px] text-zinc-500" id="stat-cols-sub">Schema fields</span>
+                <span class="text-xs font-medium text-zinc-400">Total Columns</span>
+                <p class="text-xl font-semibold text-white font-mono tabular-nums mt-0.5" id="stat-cols">-</p>
+                <span class="text-xs text-zinc-500" id="stat-cols-sub">Schema fields</span>
               </div>
               <div class="bg-surface-elevated p-3.5 rounded-lg border border-surface-border">
-                <span class="text-[11px] font-medium text-zinc-400">Missing Values</span>
+                <span class="text-xs font-medium text-zinc-400">Missing Values</span>
                 <p class="text-xl font-semibold font-mono mt-0.5 text-amber-400" id="stat-missing">-</p>
-                <span class="text-[10px] text-zinc-500" id="stat-missing-sub">Empty cells</span>
+                <span class="text-xs text-zinc-500" id="stat-missing-sub">Empty cells</span>
               </div>
               <div class="bg-surface-elevated p-3.5 rounded-lg border border-surface-border">
-                <span class="text-[11px] font-medium text-zinc-400">Duplicate Rows</span>
+                <span class="text-xs font-medium text-zinc-400">Duplicate Rows</span>
                 <p class="text-xl font-semibold font-mono mt-0.5 text-zinc-200" id="stat-dups">-</p>
-                <span class="text-[10px] text-zinc-500" id="stat-dups-sub">Identical rows</span>
+                <span class="text-xs text-zinc-500" id="stat-dups-sub">Identical rows</span>
               </div>
             </div>
 
             <!-- Inferred Data Types Distribution Strip -->
             <div class="pt-1 flex items-center space-x-2 overflow-x-auto text-xs text-zinc-400">
-              <span class="text-[11px] font-medium text-zinc-500 uppercase tracking-wider shrink-0">Field Types:</span>
+              <span class="text-xs font-medium text-zinc-500 shrink-0">Field Types:</span>
               <div id="profile-dtypes-chips" class="flex items-center space-x-1.5 flex-wrap gap-y-1"></div>
             </div>
           </div>
@@ -474,10 +490,10 @@
           <div class="bg-surface-card rounded-xl border border-surface-border p-5 space-y-3">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Detected Quality Observations</h3>
-                <p class="text-[11px] text-zinc-500 mt-0.5">Statistical anomalies, structural gaps, and candidate fields identified for refinement.</p>
+                <h3 class="text-xs font-semibold text-zinc-300">Detected Quality Observations</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">Statistical anomalies, structural gaps, and candidate fields identified for refinement.</p>
               </div>
-              <span id="issues-detected-badge" class="text-[11px] px-2.5 py-0.5 rounded font-mono"></span>
+              <span id="issues-detected-badge" class="text-xs px-2.5 py-0.5 rounded font-mono"></span>
             </div>
             <div id="quality-findings-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
           </div>
@@ -486,8 +502,8 @@
           <div class="bg-surface-card rounded-xl border border-surface-border p-5 space-y-4 min-w-0 max-w-full overflow-hidden">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Dataset Preview (First 15 Rows)</h3>
-                <p class="text-[11px] text-zinc-500 mt-0.5">Click any column header to view distribution stats, top values, and numeric bounds.</p>
+                <h3 class="text-xs font-semibold text-zinc-300">Dataset Preview (First 15 Rows)</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">Click any column header to view distribution stats, top values, and numeric bounds.</p>
               </div>
 
               <!-- Instant Search Input -->
@@ -498,8 +514,8 @@
 
             <div class="overflow-x-auto max-h-[440px] overflow-y-auto rounded-lg border border-surface-border min-w-0 max-w-full">
               <table class="w-full text-left text-xs text-zinc-300 border-collapse" id="preview-table">
-                <thead class="sticky top-0 bg-surface-elevated text-zinc-300 text-[11px] border-b border-surface-border select-none" id="preview-table-header"></thead>
-                <tbody id="preview-table-body" class="divide-y divide-surface-border font-mono text-[11px]"></tbody>
+                <thead class="sticky top-0 bg-surface-elevated text-zinc-300 text-xs border-b border-surface-border select-none" id="preview-table-header"></thead>
+                <tbody id="preview-table-body" class="divide-y divide-surface-border font-mono text-xs"></tbody>
               </table>
             </div>
           </div>
@@ -508,7 +524,7 @@
           <div class="flex items-center justify-between pt-2 bg-surface-card p-4 rounded-xl border border-surface-border">
             <div class="text-xs text-zinc-400">
               <span class="font-medium text-zinc-200">Ready to synthesize cleaning recommendations?</span>
-              <p class="text-[11px] text-zinc-500">The AI planning layer will generate targeted, human-approved operations under strict privacy constraints.</p>
+              <p class="text-xs text-zinc-500">The AI planning layer will generate targeted, human-approved operations under strict privacy constraints.</p>
             </div>
             <button onclick="goToStep(2); generatePlanIfNeeded();" class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center space-x-2 transition shadow-sm shrink-0">
               <span>Continue to Review & Clean</span>
@@ -526,17 +542,17 @@
             <div class="lg:col-span-4 space-y-4">
               <div class="bg-surface-card rounded-xl border border-surface-border p-4 space-y-3.5">
                 <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Facet Builder</h3>
-                  <button type="button" onclick="clearFacetFilters()" class="text-[11px] text-zinc-400 hover:text-blue-400 transition">Reset All</button>
+                  <h3 class="text-xs font-semibold text-zinc-300">Facet Builder</h3>
+                  <button type="button" onclick="clearFacetFilters()" class="text-xs text-zinc-400 hover:text-blue-400 transition">Reset All</button>
                 </div>
                 
                 <div class="space-y-1.5">
-                  <label class="text-[11px] font-medium text-zinc-400">Target Column</label>
+                  <label class="text-xs font-medium text-zinc-400">Target Column</label>
                   <select id="facet-column-select" onchange="computeCurrentFacet()" class="w-full px-3 py-1.5 rounded-lg bg-surface-elevated border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none"></select>
                 </div>
 
                 <div class="space-y-1.5">
-                  <label class="text-[11px] font-medium text-zinc-400">Facet Type</label>
+                  <label class="text-xs font-medium text-zinc-400">Facet Type</label>
                   <div class="grid grid-cols-3 gap-1.5 text-xs">
                     <button type="button" onclick="setFacetType('text')" id="facet-type-text" class="px-2.5 py-1 rounded bg-surface-elevated border border-blue-500/50 text-blue-400 text-center font-medium">Text</button>
                     <button type="button" onclick="setFacetType('numeric')" id="facet-type-numeric" class="px-2.5 py-1 rounded bg-surface-elevated border border-surface-border text-zinc-400 text-center hover:text-zinc-200">Numeric</button>
@@ -546,12 +562,12 @@
 
                 <div id="facet-loading" class="hidden text-center py-4">
                   <div class="inline-block animate-spin text-blue-500 w-4 h-4 border-2 border-current border-t-transparent rounded-full"></div>
-                  <span class="text-[11px] text-zinc-400 ml-2">Calculating facet...</span>
+                  <span class="text-xs text-zinc-400 ml-2">Calculating facet...</span>
                 </div>
 
                 <!-- Facet Result Container -->
                 <div id="facet-output" class="space-y-3 pt-2 border-t border-surface-border">
-                  <div id="facet-stats-summary" class="text-[11px] text-zinc-400 flex items-center justify-between"></div>
+                  <div id="facet-stats-summary" class="text-xs text-zinc-400 flex items-center justify-between"></div>
                   
                   <div id="facet-search-wrap" class="relative">
                     <input type="text" id="facet-choices-search" oninput="filterFacetChoicesList()" placeholder="Filter choices..." class="w-full px-2.5 py-1 text-xs bg-surface-elevated border border-surface-border rounded text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-blue-500 font-mono">
@@ -570,7 +586,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   <div class="flex items-center space-x-2">
                     <span id="explore-matching-count" class="text-xs font-mono text-zinc-300 font-semibold">-</span>
-                    <span id="explore-filter-badge" class="hidden text-[10px] px-2 py-0.5 rounded font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">Filtered</span>
+                    <span id="explore-filter-badge" class="hidden text-xs px-2 py-0.5 rounded font-mono bg-blue-500/10 text-blue-400 border border-blue-500/20">Filtered</span>
                   </div>
 
                   <div class="flex items-center space-x-2">
@@ -581,8 +597,8 @@
                 <!-- Live Grid Table -->
                 <div class="overflow-x-auto max-h-[500px] overflow-y-auto rounded-lg border border-surface-border">
                   <table class="w-full text-left text-xs text-zinc-300 border-collapse" id="explore-table">
-                    <thead class="sticky top-0 bg-surface-elevated text-zinc-300 text-[11px] border-b border-surface-border select-none" id="explore-table-header"></thead>
-                    <tbody id="explore-table-body" class="divide-y divide-surface-border font-mono text-[11px]"></tbody>
+                    <thead class="sticky top-0 bg-surface-elevated text-zinc-300 text-xs border-b border-surface-border select-none" id="explore-table-header"></thead>
+                    <tbody id="explore-table-body" class="divide-y divide-surface-border font-mono text-xs"></tbody>
                   </table>
                 </div>
 
@@ -610,12 +626,12 @@
             <!-- Parameters Bar -->
             <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-4 gap-3 bg-surface-elevated/40 p-3.5 rounded-lg border border-surface-border">
               <div class="space-y-1">
-                <label class="text-[11px] font-medium text-zinc-400">Column to Cluster</label>
+                <label class="text-xs font-medium text-zinc-400">Column to Cluster</label>
                 <select id="cluster-column-select" class="w-full px-2.5 py-1.5 rounded bg-surface-card border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none"></select>
               </div>
 
               <div class="space-y-1">
-                <label class="text-[11px] font-medium text-zinc-400">Clustering Method</label>
+                <label class="text-xs font-medium text-zinc-400">Clustering Method</label>
                 <select id="cluster-method-select" onchange="toggleClusterMethodParams()" class="w-full px-2.5 py-1.5 rounded bg-surface-card border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none">
                   <option value="fingerprint">Key Collision: Fingerprint</option>
                   <option value="ngram_fingerprint">Key Collision: 2-Gram Fingerprint</option>
@@ -627,7 +643,7 @@
               </div>
 
               <div id="cluster-param-wrap" class="space-y-1 hidden">
-                <label class="text-[11px] font-medium text-zinc-400" id="cluster-param-label">Max Edit Distance</label>
+                <label class="text-xs font-medium text-zinc-400" id="cluster-param-label">Max Edit Distance</label>
                 <input type="number" id="cluster-param-val" value="1" min="1" max="5" class="w-full px-2.5 py-1.5 rounded bg-surface-card border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none">
               </div>
 
@@ -673,11 +689,11 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
               <div class="space-y-1">
-                <label class="text-[11px] font-medium text-zinc-400">Target Column</label>
+                <label class="text-xs font-medium text-zinc-400">Target Column</label>
                 <select id="grel-column-select" class="w-full px-2.5 py-1.5 rounded bg-surface-elevated border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none"></select>
               </div>
               <div class="space-y-1">
-                <label class="text-[11px] font-medium text-zinc-400">On Error Handling</label>
+                <label class="text-xs font-medium text-zinc-400">On Error Handling</label>
                 <select id="grel-error-select" class="w-full px-2.5 py-1.5 rounded bg-surface-elevated border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none">
                   <option value="keep">Keep original value</option>
                   <option value="set_null">Set to null / NaN</option>
@@ -689,24 +705,24 @@
             <!-- Expression Textarea -->
             <div class="space-y-1.5">
               <div class="flex items-center justify-between">
-                <label class="text-[11px] font-medium text-zinc-400">Expression (value = current cell)</label>
-                <span class="text-[10px] text-zinc-500 font-mono">AST Sandboxed</span>
+                <label class="text-xs font-medium text-zinc-400">Expression (value = current cell)</label>
+                <span class="text-xs text-zinc-500 font-mono">AST Sandboxed</span>
               </div>
               <textarea id="grel-expression-input" rows="3" placeholder="value.trim().toTitlecase()" class="w-full p-3 rounded-lg bg-surface-elevated border border-surface-border text-xs text-emerald-400 font-mono focus:border-blue-500 focus:outline-none"></textarea>
             </div>
 
             <!-- Quick Snippets Pills -->
             <div class="space-y-1.5">
-              <span class="text-[10px] font-medium text-zinc-500 uppercase tracking-wider block">Quick Expression Snippets</span>
+              <span class="text-xs font-medium text-zinc-500 block">Quick Expression Snippets</span>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="insertGrelSnippet('value.toTitlecase()')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">toTitlecase()</button>
-                <button type="button" onclick="insertGrelSnippet('value.toLowercase()')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">toLowercase()</button>
-                <button type="button" onclick="insertGrelSnippet('value.trim()')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">trim()</button>
-                <button type="button" onclick="insertGrelSnippet('value.replace(\'old\', \'new\')')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">replace()</button>
-                <button type="button" onclick="insertGrelSnippet('value.split(\',\')[0]')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">split()[0]</button>
-                <button type="button" onclick="insertGrelSnippet('value.toNumber() * 1.18')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">toNumber() * 1.18</button>
-                <button type="button" onclick="insertGrelSnippet('round(value.toNumber(), 2)')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">round(val, 2)</button>
-                <button type="button" onclick="insertGrelSnippet('if(value == \'N/A\', null, value)')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-[11px] font-mono text-zinc-300 border border-surface-border">if(val=='N/A', null, val)</button>
+                <button type="button" onclick="insertGrelSnippet('value.toTitlecase()')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">toTitlecase()</button>
+                <button type="button" onclick="insertGrelSnippet('value.toLowercase()')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">toLowercase()</button>
+                <button type="button" onclick="insertGrelSnippet('value.trim()')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">trim()</button>
+                <button type="button" onclick="insertGrelSnippet('value.replace(\'old\', \'new\')')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">replace()</button>
+                <button type="button" onclick="insertGrelSnippet('value.split(\',\')[0]')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">split()[0]</button>
+                <button type="button" onclick="insertGrelSnippet('value.toNumber() * 1.18')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">toNumber() * 1.18</button>
+                <button type="button" onclick="insertGrelSnippet('round(value.toNumber(), 2)')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">round(val, 2)</button>
+                <button type="button" onclick="insertGrelSnippet('if(value == \'N/A\', null, value)')" class="px-2 py-0.5 rounded bg-surface-elevated hover:bg-zinc-800 text-xs font-mono text-zinc-300 border border-surface-border">if(val=='N/A', null, val)</button>
               </div>
             </div>
 
@@ -722,10 +738,10 @@
 
             <!-- Preview Output Table -->
             <div id="grel-preview-container" class="hidden space-y-2 pt-3 border-t border-surface-border">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Live Preview</h4>
+              <h4 class="text-xs font-semibold text-zinc-400">Live Preview</h4>
               <div class="overflow-x-auto rounded-lg border border-surface-border">
                 <table class="w-full text-left text-xs border-collapse">
-                  <thead class="bg-surface-elevated text-zinc-400 text-[11px] border-b border-surface-border font-mono">
+                  <thead class="bg-surface-elevated text-zinc-400 text-xs border-b border-surface-border font-mono">
                     <tr>
                       <th class="px-3 py-2 w-12">Row</th>
                       <th class="px-3 py-2">Original Value</th>
@@ -733,7 +749,7 @@
                       <th class="px-3 py-2 w-24">Status</th>
                     </tr>
                   </thead>
-                  <tbody id="grel-preview-tbody" class="divide-y divide-surface-border font-mono text-[11px]"></tbody>
+                  <tbody id="grel-preview-tbody" class="divide-y divide-surface-border font-mono text-xs"></tbody>
                 </table>
               </div>
             </div>
@@ -751,11 +767,11 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-surface-elevated/40 p-3.5 rounded-lg border border-surface-border">
               <div class="space-y-1">
-                <label class="text-[11px] font-medium text-zinc-400">Column</label>
+                <label class="text-xs font-medium text-zinc-400">Column</label>
                 <select id="reconcile-column-select" class="w-full px-2.5 py-1.5 rounded bg-surface-card border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none"></select>
               </div>
               <div class="space-y-1">
-                <label class="text-[11px] font-medium text-zinc-400">Reference Catalog</label>
+                <label class="text-xs font-medium text-zinc-400">Reference Catalog</label>
                 <select id="reconcile-catalog-select" onchange="toggleCustomCatalogInput()" class="w-full px-2.5 py-1.5 rounded bg-surface-card border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none">
                   <option value="countries">Countries & ISO Aliases</option>
                   <option value="us_states">US States & Postals</option>
@@ -765,7 +781,7 @@
                 </select>
               </div>
               <div class="space-y-1">
-                <label class="text-[11px] font-medium text-zinc-400">Match Threshold</label>
+                <label class="text-xs font-medium text-zinc-400">Match Threshold</label>
                 <select id="reconcile-threshold-select" class="w-full px-2.5 py-1.5 rounded bg-surface-card border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none">
                   <option value="0.9">90% (Strict Exact/Close)</option>
                   <option value="0.75">75% (Balanced)</option>
@@ -781,7 +797,7 @@
             </div>
 
             <div id="custom-catalog-wrap" class="hidden space-y-1.5">
-              <label class="text-[11px] font-medium text-zinc-400">Custom Entities (comma or line separated)</label>
+              <label class="text-xs font-medium text-zinc-400">Custom Entities (comma or line separated)</label>
               <textarea id="custom-catalog-input" rows="2" placeholder="Frontend Engineer, Backend Engineer, Data Scientist" class="w-full p-2.5 rounded bg-surface-elevated border border-surface-border text-xs text-zinc-200 font-mono"></textarea>
             </div>
 
@@ -792,7 +808,7 @@
               </div>
               <div class="overflow-x-auto rounded-lg border border-surface-border max-h-96 overflow-y-auto">
                 <table class="w-full text-left text-xs border-collapse">
-                  <thead class="sticky top-0 bg-surface-elevated text-zinc-400 text-[11px] border-b border-surface-border font-mono">
+                  <thead class="sticky top-0 bg-surface-elevated text-zinc-400 text-xs border-b border-surface-border font-mono">
                     <tr>
                       <th class="px-3 py-2 w-10 text-center"><input type="checkbox" id="reconcile-check-all" onchange="toggleAllReconcileChecks(this.checked)" checked></th>
                       <th class="px-3 py-2">Original Value</th>
@@ -801,7 +817,7 @@
                       <th class="px-3 py-2 w-28">Match Score</th>
                     </tr>
                   </thead>
-                  <tbody id="reconcile-tbody" class="divide-y divide-surface-border font-mono text-[11px]"></tbody>
+                  <tbody id="reconcile-tbody" class="divide-y divide-surface-border font-mono text-xs"></tbody>
                 </table>
               </div>
 
@@ -826,7 +842,7 @@
 
               <div class="flex items-center space-x-2">
                 <button type="button" onclick="copyWorkflowRecipeJson()" class="px-3 py-1.5 rounded-lg bg-surface-elevated hover:bg-zinc-800 text-zinc-200 text-xs font-semibold flex items-center space-x-1.5 border border-surface-border transition shadow-sm">
-                  <span>📋 Copy JSON</span>
+                  <svg class="w-4 h-4 text-[#85858b]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg><span>Copy JSON</span>
                 </button>
                 <button type="button" onclick="downloadWorkflowRecipe()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center space-x-1.5 shadow-sm transition">
                   <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -837,13 +853,13 @@
 
             <!-- Active JSON Recipe Box -->
             <div class="space-y-1.5">
-              <label class="text-[11px] font-medium text-zinc-400 uppercase tracking-wider block">Session Recipe JSON</label>
+              <label class="text-xs font-medium text-zinc-400 block">Session Recipe JSON</label>
               <pre id="recipe-json-display" class="w-full p-3.5 rounded-lg bg-surface-elevated border border-surface-border text-xs text-blue-300 font-mono max-h-64 overflow-y-auto overflow-x-auto leading-relaxed">// No cleaning operations recorded yet.</pre>
             </div>
 
             <!-- Replay Recipe Box -->
             <div class="pt-4 border-t border-surface-border space-y-2.5">
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Replay Recipe on Current Dataset</h4>
+              <h4 class="text-xs font-semibold text-zinc-300">Replay Recipe on Current Dataset</h4>
               <textarea id="recipe-replay-input" rows="4" placeholder='{"operations": [{"action": "trim_whitespace", "column": "name"}]}' class="w-full p-3 rounded-lg bg-surface-elevated border border-surface-border text-xs text-zinc-200 font-mono focus:border-blue-500 focus:outline-none"></textarea>
               <div class="flex justify-end">
                 <button type="button" onclick="replayCustomRecipe()" id="btn-replay-recipe" class="px-4 py-2 rounded-lg bg-surface-elevated hover:bg-zinc-800 text-xs font-semibold text-zinc-200 border border-surface-border transition">
@@ -904,7 +920,7 @@
 
         <!-- Filter Plan Actions by Risk Level -->
         <div class="flex items-center space-x-2 text-xs flex-wrap gap-y-1.5 pt-1">
-          <span class="text-zinc-500 text-[11px] font-mono">Filter View:</span>
+          <span class="text-zinc-500 text-xs font-mono">Filter View:</span>
           <button type="button" onclick="filterPlanActions('all')" id="plan-filter-btn-all" class="px-2.5 py-1 rounded-md bg-blue-600/20 text-blue-400 border border-blue-500/40 font-medium transition">All Actions</button>
           <button type="button" onclick="filterPlanActions('green')" id="plan-filter-btn-green" class="px-2.5 py-1 rounded-md bg-surface-elevated text-zinc-300 hover:text-emerald-400 border border-surface-border transition">Safe Repair (Green)</button>
           <button type="button" onclick="filterPlanActions('yellow')" id="plan-filter-btn-yellow" class="px-2.5 py-1 rounded-md bg-surface-elevated text-zinc-300 hover:text-amber-400 border border-surface-border transition">Needs Review (Yellow)</button>
@@ -915,32 +931,32 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border flex items-center justify-between">
             <div>
-              <span class="text-zinc-500 text-[10px] uppercase font-mono block">Total Operations</span>
-              <span class="text-base font-semibold text-white font-mono mt-0.5 block" id="meta-total-ops">0</span>
+              <span class="text-zinc-500 text-xs font-mono block">Total Operations</span>
+              <span class="text-base font-semibold text-white font-mono tabular-nums mt-0.5 block" id="meta-total-ops">0</span>
             </div>
-            <span class="text-blue-400 font-mono text-sm">📋</span>
+            <span class="w-2 h-2 rounded-full bg-[#3b82f6] shrink-0"></span>
           </div>
 
           <div class="bg-surface-elevated p-3 rounded-lg border border-emerald-900/30 flex items-center justify-between">
             <div>
-              <span class="text-emerald-400 text-[10px] uppercase font-mono block">Safe Repair (Green)</span>
-              <span class="text-base font-semibold text-emerald-400 font-mono mt-0.5 block" id="meta-green-ops">0</span>
+              <span class="text-emerald-400 text-xs font-mono block">Safe Repair (Green)</span>
+              <span class="text-base font-semibold text-emerald-400 font-mono tabular-nums mt-0.5 block" id="meta-green-ops">0</span>
             </div>
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
           </div>
 
           <div class="bg-surface-elevated p-3 rounded-lg border border-amber-900/30 flex items-center justify-between">
             <div>
-              <span class="text-amber-400 text-[10px] uppercase font-mono block">Needs Review (Yellow)</span>
-              <span class="text-base font-semibold text-amber-400 font-mono mt-0.5 block" id="meta-yellow-ops">0</span>
+              <span class="text-amber-400 text-xs font-mono block">Needs Review (Yellow)</span>
+              <span class="text-base font-semibold text-amber-400 font-mono tabular-nums mt-0.5 block" id="meta-yellow-ops">0</span>
             </div>
             <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shrink-0"></span>
           </div>
 
           <div class="bg-surface-elevated p-3 rounded-lg border border-rose-900/30 flex items-center justify-between">
             <div>
-              <span class="text-rose-400 text-[10px] uppercase font-mono block">Destructive (Red)</span>
-              <span class="text-base font-semibold text-rose-400 font-mono mt-0.5 block" id="meta-red-ops">0</span>
+              <span class="text-rose-400 text-xs font-mono block">Destructive (Red)</span>
+              <span class="text-base font-semibold text-rose-400 font-mono tabular-nums mt-0.5 block" id="meta-red-ops">0</span>
             </div>
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
           </div>
@@ -957,7 +973,7 @@
             </svg>
           </div>
           <p class="text-xs text-zinc-300 font-medium">Synthesizing cleaning strategy from statistical profile...</p>
-          <p class="text-[11px] text-zinc-500">Validating output against local safety guardrails and Pydantic schemas</p>
+          <p class="text-xs text-zinc-500">Validating output against local safety guardrails and Pydantic schemas</p>
         </div>
 
         <!-- Skeleton Cards -->
@@ -982,10 +998,10 @@
         <div id="plan-summary-card" class="bg-surface-card rounded-xl border border-surface-border p-5 space-y-2.5">
           <div class="flex items-center justify-between">
             <div class="flex items-center space-x-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-zinc-200">AI Plan Strategy</span>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-elevated text-blue-400 border border-blue-900/40">Zero Raw Data Leakage</span>
+              <span class="text-xs font-semibold text-zinc-200">AI Plan Strategy</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-surface-elevated text-blue-400 border border-blue-900/40">Zero Raw Data Leakage</span>
             </div>
-            <span class="text-[11px] text-zinc-500 font-mono">Bounded Schema Validation</span>
+            <span class="text-xs text-zinc-500 font-mono">Bounded Schema Validation</span>
           </div>
           <p id="plan-summary-text" class="text-xs text-zinc-300 leading-relaxed font-sans">-</p>
         </div>
@@ -994,10 +1010,10 @@
         <div class="bg-surface-card rounded-xl border border-surface-border overflow-hidden">
           <div class="px-5 py-3.5 border-b border-surface-border flex items-center justify-between text-xs bg-surface-elevated/40">
             <div class="flex items-center space-x-2">
-              <span class="font-semibold text-zinc-200 uppercase tracking-wider text-[11px]">Proposed Operations</span>
+              <span class="font-semibold text-zinc-200 text-xs">Proposed Operations</span>
               <span class="text-xs font-mono text-zinc-400" id="actions-count">(0)</span>
             </div>
-            <span class="text-zinc-500 text-[11px] font-mono">Deterministic Vectorized Functions</span>
+            <span class="text-zinc-500 text-xs font-mono">Deterministic Vectorized Functions</span>
           </div>
 
           <div id="actions-list" class="divide-y divide-surface-border"></div>
@@ -1033,7 +1049,7 @@
           <div>
             <div class="flex items-center space-x-2">
               <h2 class="text-base font-semibold text-white">Cleaning Execution Analytics</h2>
-              <span id="diff-status-badge" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/40 text-emerald-400 border border-emerald-800/40">Verified Completed</span>
+              <span id="diff-status-badge" class="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-950/40 text-emerald-400 border border-emerald-800/40">Verified Completed</span>
             </div>
             <p id="diff-status-desc" class="text-xs text-zinc-400 mt-0.5">Vectorized transformations applied with step-by-step checkpoint isolation.</p>
           </div>
@@ -1041,41 +1057,41 @@
           <!-- Quality Convergence Score -->
           <div class="flex items-center space-x-3 bg-surface-elevated px-4 py-2 rounded-xl border border-surface-border">
             <div class="text-right">
-              <span class="text-[10px] text-zinc-400 uppercase tracking-wider block font-medium">Quality Convergence</span>
+              <span class="text-xs text-zinc-400 block font-medium">Quality Convergence</span>
               <div class="flex items-center space-x-1.5 text-xs font-mono">
                 <span class="text-zinc-400" id="diff-quality-before">--%</span>
                 <span class="text-zinc-600">→</span>
-                <span class="text-emerald-400 font-bold text-sm" id="diff-quality-after">--%</span>
+                <span class="text-emerald-400 font-semibold text-sm" id="diff-quality-after">--%</span>
               </div>
             </div>
-            <span class="text-emerald-400 font-mono text-sm font-bold" id="diff-quality-gain">+0%</span>
+            <span class="text-emerald-400 font-mono text-sm font-semibold" id="diff-quality-gain">+0%</span>
           </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-            <span class="text-[10px] font-medium text-zinc-400 block uppercase tracking-wider font-mono">Rows Retained</span>
-            <p class="text-base font-semibold text-white font-mono mt-0.5" id="diff-rows-delta">-</p>
+            <span class="text-xs font-medium text-zinc-400 block font-mono">Rows Retained</span>
+            <p class="text-base font-semibold text-white font-mono tabular-nums mt-0.5" id="diff-rows-delta">-</p>
           </div>
           <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-            <span class="text-[10px] font-medium text-zinc-400 block uppercase tracking-wider font-mono">Cells Repaired</span>
-            <p class="text-base font-semibold text-emerald-400 font-mono mt-0.5" id="diff-modified-cells">-</p>
+            <span class="text-xs font-medium text-zinc-400 block font-mono">Cells Repaired</span>
+            <p class="text-base font-semibold text-emerald-400 font-mono tabular-nums mt-0.5" id="diff-modified-cells">-</p>
           </div>
           <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-            <span class="text-[10px] font-medium text-zinc-400 block uppercase tracking-wider font-mono">Missing Resolved</span>
-            <p class="text-base font-semibold text-blue-400 font-mono mt-0.5" id="diff-missing-delta">-</p>
+            <span class="text-xs font-medium text-zinc-400 block font-mono">Missing Resolved</span>
+            <p class="text-base font-semibold text-blue-400 font-mono tabular-nums mt-0.5" id="diff-missing-delta">-</p>
           </div>
           <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-            <span class="text-[10px] font-medium text-zinc-400 block uppercase tracking-wider font-mono">Dupes Removed</span>
-            <p class="text-base font-semibold text-amber-400 font-mono mt-0.5" id="diff-dupes-removed">0</p>
+            <span class="text-xs font-medium text-zinc-400 block font-mono">Dupes Removed</span>
+            <p class="text-base font-semibold text-amber-400 font-mono tabular-nums mt-0.5" id="diff-dupes-removed">0</p>
           </div>
           <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-            <span class="text-[10px] font-medium text-zinc-400 block uppercase tracking-wider font-mono">Cols Pruned</span>
-            <p class="text-base font-semibold text-rose-400 font-mono mt-0.5" id="diff-cols-removed">0</p>
+            <span class="text-xs font-medium text-zinc-400 block font-mono">Cols Pruned</span>
+            <p class="text-base font-semibold text-rose-400 font-mono tabular-nums mt-0.5" id="diff-cols-removed">0</p>
           </div>
           <div class="bg-surface-elevated p-3 rounded-lg border border-surface-border">
-            <span class="text-[10px] font-medium text-zinc-400 block uppercase tracking-wider font-mono">Actions Executed</span>
-            <p class="text-base font-semibold text-emerald-300 font-mono mt-0.5" id="diff-actions-executed">-</p>
+            <span class="text-xs font-medium text-zinc-400 block font-mono">Actions Executed</span>
+            <p class="text-base font-semibold text-emerald-300 font-mono tabular-nums mt-0.5" id="diff-actions-executed">-</p>
           </div>
         </div>
 
@@ -1084,19 +1100,19 @@
       <!-- Professional Export Center (4 Formats) -->
       <div class="bg-surface-card rounded-xl border border-surface-border p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Export Artifacts & Pipeline Integration</h3>
-          <span class="text-[11px] text-zinc-500 font-mono">Ready for Production</span>
+          <h3 class="text-xs font-semibold text-zinc-300">Export Artifacts & Pipeline Integration</h3>
+          <span class="text-xs text-zinc-500 font-mono">Ready for Production</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <!-- Cleaned CSV -->
           <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border flex flex-col justify-between space-y-3 hover:border-blue-500/40 transition">
             <div class="space-y-1.5">
-              <div class="w-8 h-8 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
+              <div class="w-8 h-8 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-semibold">
                 CSV
               </div>
               <h4 class="font-semibold text-white">Cleaned CSV Dataset</h4>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">Full refined dataset with formatted headers and resolved values.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">Full refined dataset with formatted headers and resolved values.</p>
             </div>
             <button onclick="downloadCleanedCsv()" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition flex items-center justify-center space-x-1.5">
               <span>Download CSV</span>
@@ -1106,11 +1122,11 @@
           <!-- Audit JSON -->
           <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border flex flex-col justify-between space-y-3 hover:border-purple-500/40 transition">
             <div class="space-y-1.5">
-              <div class="w-8 h-8 rounded-lg bg-purple-600/10 border border-purple-500/20 text-purple-400 flex items-center justify-center font-bold">
+              <div class="w-8 h-8 rounded-lg bg-purple-600/10 border border-purple-500/20 text-purple-400 flex items-center justify-center font-semibold">
                 JSON
               </div>
               <h4 class="font-semibold text-white">Audit Trail JSON</h4>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">Complete provenance report with execution metrics and timestamps.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">Complete provenance report with execution metrics and timestamps.</p>
             </div>
             <button onclick="downloadReportJson()" class="w-full py-2 rounded-lg bg-surface-card hover:bg-zinc-800 border border-surface-border text-zinc-200 font-semibold transition flex items-center justify-center space-x-1.5">
               <span>Download Audit JSON</span>
@@ -1120,11 +1136,11 @@
           <!-- Python Script -->
           <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border flex flex-col justify-between space-y-3 hover:border-emerald-500/40 transition">
             <div class="space-y-1.5">
-              <div class="w-8 h-8 rounded-lg bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
+              <div class="w-8 h-8 rounded-lg bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-semibold">
                 PY
               </div>
               <h4 class="font-semibold text-white">Standalone Python Script</h4>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">Reproducible Pandas pipeline script with zero AI dependencies.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">Reproducible Pandas pipeline script with zero AI dependencies.</p>
             </div>
             <button onclick="openPythonExportModal()" class="w-full py-2 rounded-lg bg-surface-card hover:bg-zinc-800 border border-surface-border text-zinc-200 font-semibold transition flex items-center justify-center space-x-1.5">
               <span>Export Script</span>
@@ -1134,11 +1150,11 @@
           <!-- DataRefine Recipe -->
           <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border flex flex-col justify-between space-y-3 hover:border-amber-500/40 transition">
             <div class="space-y-1.5">
-              <div class="w-8 h-8 rounded-lg bg-amber-600/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-bold">
+              <div class="w-8 h-8 rounded-lg bg-amber-600/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-semibold">
                 REC
               </div>
               <h4 class="font-semibold text-white">DataRefine Workflow Recipe</h4>
-              <p class="text-[11px] text-zinc-400 leading-relaxed">JSON recipe representation for automated batch replay across recurring feeds.</p>
+              <p class="text-xs text-zinc-400 leading-relaxed">JSON recipe representation for automated batch replay across recurring feeds.</p>
             </div>
             <button onclick="downloadWorkflowRecipe()" class="w-full py-2 rounded-lg bg-surface-card hover:bg-zinc-800 border border-surface-border text-zinc-200 font-semibold transition flex items-center justify-center space-x-1.5">
               <span>Export Recipe</span>
@@ -1151,7 +1167,7 @@
       <!-- Rollback & Stepwise Undo Engine Controls -->
       <div class="bg-surface-card rounded-xl border border-surface-border p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex items-center space-x-2 overflow-x-auto py-0.5">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 shrink-0 font-mono">Checkpoints:</span>
+          <span class="text-xs font-semibold text-zinc-400 shrink-0 font-mono">Checkpoints:</span>
           <div id="checkpoints-timeline" class="flex items-center space-x-1.5 overflow-x-auto"></div>
         </div>
 
@@ -1173,10 +1189,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div class="flex items-center space-x-2">
-              <h3 class="text-xs font-semibold uppercase tracking-wider text-zinc-200">Side-by-Side Visual Diff Tool</h3>
-              <span id="diff-modified-pill" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-400 border border-emerald-800/40">First 100 Rows</span>
+              <h3 class="text-xs font-semibold text-zinc-200">Side-by-Side Visual Diff Tool</h3>
+              <span id="diff-modified-pill" class="text-xs font-mono px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-400 border border-emerald-800/40">First 100 Rows</span>
             </div>
-            <p class="text-[11px] text-zinc-400 mt-0.5">Modified values highlighted in emerald. Hover over any cell to see original pre-cleaned value.</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Modified values highlighted in emerald. Hover over any cell to see original pre-cleaned value.</p>
           </div>
 
           <div class="flex items-center space-x-2.5 flex-wrap gap-y-1.5">
@@ -1194,10 +1210,10 @@
 
         <div class="overflow-x-auto max-h-[500px] overflow-y-auto rounded-lg border border-surface-border min-w-0 max-w-full">
           <table class="w-full text-left text-xs text-zinc-300 border-collapse" id="diff-table">
-            <thead class="sticky top-0 bg-surface-elevated text-zinc-400 text-[11px] border-b border-surface-border select-none">
+            <thead class="sticky top-0 bg-surface-elevated text-zinc-400 text-xs border-b border-surface-border select-none">
               <tr id="diff-table-header"></tr>
             </thead>
-            <tbody id="diff-table-body" class="divide-y divide-surface-border font-mono text-[11px]"></tbody>
+            <tbody id="diff-table-body" class="divide-y divide-surface-border font-mono text-xs"></tbody>
           </table>
         </div>
       </div>
@@ -1209,9 +1225,9 @@
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span>Unresolved Quality Observations & Preserved Data Points</span>
           </div>
-          <span class="text-[10px] text-zinc-500 font-mono">Preserved without synthetic guessing</span>
+          <span class="text-xs text-zinc-500 font-mono">Preserved without synthetic guessing</span>
         </div>
-        <p class="text-[11px] text-zinc-400 leading-relaxed">
+        <p class="text-xs text-zinc-400 leading-relaxed">
           The following columns contain missing records or format variances that were intentionally preserved rather than synthetically guessed, preventing data hallucination:
         </p>
         <div id="unresolved-issues-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"></div>
@@ -1221,7 +1237,7 @@
       <div class="flex items-center justify-between pt-2 bg-surface-card p-4 rounded-xl border border-surface-border">
         <div class="text-xs text-zinc-400">
           <span class="font-semibold text-zinc-200">Cleaning pipeline verified and export ready.</span>
-          <p class="text-[11px] text-zinc-500">You can download artifacts above, step back to review actions, or start profiling a new dataset.</p>
+          <p class="text-xs text-zinc-500">You can download artifacts above, step back to review actions, or start profiling a new dataset.</p>
         </div>
 
         <div class="flex items-center space-x-2">
@@ -1244,8 +1260,8 @@
 
   <!-- DRAWER: Settings & LLM Provider Configuration -->
   <div id="drawer-settings" class="fixed inset-0 z-50 hidden">
-    <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" onclick="toggleSettingsDrawer(false)"></div>
-    <div class="fixed inset-y-0 right-0 max-w-sm w-full bg-surface-card border-l border-surface-border p-6 shadow-2xl flex flex-col justify-between">
+    <div class="fixed inset-0 bg-black/70" onclick="toggleSettingsDrawer(false)"></div>
+    <div class="fixed inset-y-0 right-0 max-w-sm w-full bg-surface-card border-l border-surface-border p-6 flex flex-col justify-between">
       <div class="space-y-5">
         <div class="flex items-center justify-between pb-3 border-b border-surface-border">
           <h3 class="text-sm font-semibold text-white">Engine Configuration</h3>
@@ -1267,7 +1283,7 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="block text-zinc-300 font-medium">Compatible Model</label>
-              <span id="settings-model-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-surface-elevated text-blue-400 border border-surface-border">Auto-Filtered</span>
+              <span id="settings-model-badge" class="text-xs font-mono px-1.5 py-0.5 rounded bg-surface-elevated text-blue-400 border border-surface-border">Auto-Filtered</span>
             </div>
             <select id="settings-model-select" onchange="onModelSelectChange(this.value)" class="w-full px-3 py-2 rounded-lg bg-surface-elevated border border-surface-border text-zinc-200 text-xs focus:outline-none focus:border-blue-500 font-mono">
               <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Recommended Flash)</option>
@@ -1285,19 +1301,19 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label id="settings-api-key-label" class="block text-zinc-300 font-medium">API Key (Optional override)</label>
-              <span id="settings-key-badge" class="text-[10px] font-mono text-emerald-400">Server Key Active</span>
+              <span id="settings-key-badge" class="text-xs font-mono text-emerald-400">Server Key Active</span>
             </div>
             <input type="password" id="settings-api-key" placeholder="Defaults to server GEMINI_API_KEY" class="w-full px-3 py-2 rounded-lg bg-surface-elevated border border-surface-border text-zinc-200 text-xs focus:outline-none focus:border-blue-500 font-mono">
-            <p id="settings-api-key-help" class="text-[11px] text-zinc-400 mt-1">Google Gemini is active with the server-side key. Personal key is optional.</p>
+            <p id="settings-api-key-help" class="text-xs text-zinc-400 mt-1">Google Gemini is active with the server-side key. Personal key is optional.</p>
             
             <div id="settings-save-key-opt" class="hidden mt-2 flex items-center space-x-2">
               <input type="checkbox" id="settings-save-key" class="rounded bg-surface-elevated border-surface-border text-blue-500 focus:ring-0">
-              <label for="settings-save-key" class="text-[11px] text-zinc-300 select-none cursor-pointer">Save API key to my account for this provider (Encrypted at rest)</label>
+              <label for="settings-save-key" class="text-xs text-zinc-300 select-none cursor-pointer">Save API key to my account for this provider (Encrypted at rest)</label>
             </div>
 
-            <div id="settings-saved-key-box" class="hidden mt-2 p-2 rounded bg-surface-elevated border border-surface-border text-[11px] flex items-center justify-between">
+            <div id="settings-saved-key-box" class="hidden mt-2 p-2 rounded bg-surface-elevated border border-surface-border text-xs flex items-center justify-between">
               <span class="text-zinc-400">Stored Key (<span id="settings-key-provider-label">gemini</span>): <span id="settings-key-preview" class="text-emerald-400 font-mono font-medium">-</span></span>
-              <button type="button" onclick="deleteSavedApiKey()" class="text-rose-400 hover:text-rose-300 font-medium text-[11px] underline">Delete Saved Key</button>
+              <button type="button" onclick="deleteSavedApiKey()" class="text-rose-400 hover:text-rose-300 font-medium text-xs underline">Delete Saved Key</button>
             </div>
           </div>
 
@@ -1318,23 +1334,23 @@
 
   <!-- MODAL: Column Distribution Details -->
   <div id="modal-col-detail" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-col-name">
-    <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal('modal-col-detail')"></div>
-    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl z-10 max-h-[85vh] overflow-y-auto">
+    <div class="fixed inset-0 bg-black/70" onclick="closeModal('modal-col-detail')"></div>
+    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-lg w-full p-6 space-y-4 z-10 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-surface-border">
         <div>
           <h3 class="text-sm font-semibold text-white font-mono" id="modal-col-name">-</h3>
-          <span class="text-[11px] text-zinc-400" id="modal-col-type">-</span>
+          <span class="text-xs text-zinc-400" id="modal-col-type">-</span>
         </div>
         <button onclick="closeModal('modal-col-detail')" class="text-zinc-400 hover:text-white text-xs">✕</button>
       </div>
 
       <div class="space-y-3 text-xs">
         <div>
-          <span class="text-zinc-400 block uppercase text-[10px] font-mono">Missing Count:</span>
+          <span class="text-zinc-400 block text-xs font-mono">Missing Count:</span>
           <span class="text-white font-mono" id="modal-col-missing">-</span>
         </div>
 
-        <div id="modal-col-numeric-stats" class="hidden bg-surface-elevated p-3 rounded-lg border border-surface-border space-y-1 font-mono text-[11px]">
+        <div id="modal-col-numeric-stats" class="hidden bg-surface-elevated p-3 rounded-lg border border-surface-border space-y-1 font-mono text-xs">
           <span class="text-zinc-400 block font-sans text-xs font-medium mb-1">Numeric Distribution:</span>
           <div class="grid grid-cols-2 gap-1 text-zinc-300">
             <div>Min: <span id="num-min" class="text-white">-</span></div>
@@ -1346,7 +1362,7 @@
 
         <div>
           <span class="text-zinc-400 block font-medium mb-1">Top Frequency Values:</span>
-          <div id="modal-col-top-values" class="max-h-48 overflow-y-auto divide-y divide-surface-border font-mono text-[11px]"></div>
+          <div id="modal-col-top-values" class="max-h-48 overflow-y-auto divide-y divide-surface-border font-mono text-xs"></div>
         </div>
       </div>
     </div>
@@ -1354,12 +1370,12 @@
 
   <!-- MODAL: Export Python Cleaning Script -->
   <div id="modal-export-script" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="export-script-modal-title">
-    <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal('modal-export-script')"></div>
-    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-2xl w-full p-6 space-y-4 shadow-2xl z-10">
+    <div class="fixed inset-0 bg-black/70" onclick="closeModal('modal-export-script')"></div>
+    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-2xl w-full p-6 space-y-4 z-10">
       <div class="flex items-center justify-between pb-3 border-b border-surface-border">
         <div>
           <h3 id="export-script-modal-title" class="text-sm font-semibold text-white">Export Standalone Python Script</h3>
-          <p class="text-[11px] text-zinc-400">Run this generated Pandas script in production or batch ETL pipelines with zero external AI dependencies.</p>
+          <p class="text-xs text-zinc-400">Run this generated Pandas script in production or batch ETL pipelines with zero external AI dependencies.</p>
         </div>
         <button onclick="closeModal('modal-export-script')" class="text-zinc-400 hover:text-white text-xs">✕</button>
       </div>
@@ -1381,12 +1397,12 @@
 
   <!-- MODAL: Add Custom Cleaning Operation -->
   <div id="modal-add-operation" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="add-op-modal-title">
-    <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" onclick="closeModal('modal-add-operation')"></div>
-    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+    <div class="fixed inset-0 bg-black/70" onclick="closeModal('modal-add-operation')"></div>
+    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-lg w-full p-6 space-y-4 z-10 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-surface-border">
         <div>
           <h3 id="add-op-modal-title" class="text-sm font-semibold text-white">Add Cleaning Operation</h3>
-          <p class="text-[11px] text-zinc-400">Select and configure an action from the deterministic 52-action registry.</p>
+          <p class="text-xs text-zinc-400">Select and configure an action from the deterministic 52-action registry.</p>
         </div>
         <button onclick="closeModal('modal-add-operation')" class="text-zinc-400 hover:text-white text-xs">✕</button>
       </div>
@@ -1483,8 +1499,8 @@
 
   <!-- MODAL: Multi-Tenant Authentication & Account Management -->
   <div id="modal-auth" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-    <div class="fixed inset-0 bg-black/75 backdrop-blur-sm" onclick="closeModal('modal-auth')"></div>
-    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-md w-full p-6 space-y-4 shadow-2xl z-10">
+    <div class="fixed inset-0 bg-black/75" onclick="closeModal('modal-auth')"></div>
+    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-md w-full p-6 space-y-4 z-10">
       
       <!-- Modal Header -->
       <div class="flex items-center justify-between pb-3 border-b border-surface-border">
@@ -1516,11 +1532,11 @@
         <div>
           <div class="flex justify-between items-center mb-1">
             <label class="text-zinc-300 font-medium">Password</label>
-            <a href="javascript:void(0)" onclick="switchAuthTab('reset')" class="text-[11px] text-blue-400 hover:underline">Forgot password?</a>
+            <a href="javascript:void(0)" onclick="switchAuthTab('reset')" class="text-xs text-blue-400 hover:underline">Forgot password?</a>
           </div>
           <div class="relative">
             <input type="password" id="auth-login-password" required placeholder="••••••••••••" class="w-full px-3 py-2 pr-9 rounded-lg bg-surface-elevated border border-surface-border text-zinc-200 text-xs focus:outline-none focus:border-blue-500 font-mono">
-            <button type="button" onclick="togglePasswordVisibility('auth-login-password', this)" class="absolute right-2.5 top-2.5 text-zinc-400 hover:text-zinc-200 text-xs" title="Toggle password visibility">👁</button>
+            <button type="button" onclick="togglePasswordVisibility('auth-login-password', this)" class="absolute right-2.5 top-2.5 text-zinc-400 hover:text-zinc-200 text-xs" title="Toggle password visibility">Show</button>
           </div>
         </div>
         <div class="pt-2">
@@ -1544,10 +1560,10 @@
           <label class="block text-zinc-300 font-medium mb-1">Password</label>
           <div class="relative">
             <input type="password" id="auth-register-password" required oninput="checkPasswordStrength(this.value)" placeholder="At least 8 characters (a-z, A-Z, 0-9)" class="w-full px-3 py-2 pr-9 rounded-lg bg-surface-elevated border border-surface-border text-zinc-200 text-xs focus:outline-none focus:border-blue-500 font-mono">
-            <button type="button" onclick="togglePasswordVisibility('auth-register-password', this)" class="absolute right-2.5 top-2.5 text-zinc-400 hover:text-zinc-200 text-xs" title="Toggle password visibility">👁</button>
+            <button type="button" onclick="togglePasswordVisibility('auth-register-password', this)" class="absolute right-2.5 top-2.5 text-zinc-400 hover:text-zinc-200 text-xs" title="Toggle password visibility">Show</button>
           </div>
           <!-- Interactive Password Strength Meter -->
-          <div id="password-strength-meter" class="space-y-1.5 pt-2 text-[10px] font-mono">
+          <div id="password-strength-meter" class="space-y-1.5 pt-2 text-xs font-mono">
             <div class="flex items-center space-x-1">
               <div id="pwd-bar-1" class="h-1 flex-1 rounded-full bg-surface-elevated transition-colors"></div>
               <div id="pwd-bar-2" class="h-1 flex-1 rounded-full bg-surface-elevated transition-colors"></div>
@@ -1572,7 +1588,7 @@
       <!-- Tab Panel: Password Reset -->
       <div id="auth-form-reset" class="hidden space-y-3.5 text-xs">
         <div id="auth-reset-request-step">
-          <p class="text-[11px] text-zinc-400 mb-2">Enter your email to request a secure password reset token.</p>
+          <p class="text-xs text-zinc-400 mb-2">Enter your email to request a secure password reset token.</p>
           <div class="space-y-3">
             <div>
               <label class="block text-zinc-300 font-medium mb-1">Account Email</label>
@@ -1585,7 +1601,7 @@
         </div>
 
         <div id="auth-reset-confirm-step" class="pt-3 border-t border-surface-border space-y-3">
-          <p class="text-[11px] text-zinc-400">Have a reset token? Enter it below with your new password.</p>
+          <p class="text-xs text-zinc-400">Have a reset token? Enter it below with your new password.</p>
           <div>
             <label class="block text-zinc-300 font-medium mb-1">Reset Token</label>
             <input type="text" id="auth-reset-token" placeholder="Paste reset token here" class="w-full px-3 py-2 rounded-lg bg-surface-elevated border border-surface-border text-zinc-200 text-xs focus:outline-none focus:border-blue-500 font-mono">
@@ -1594,7 +1610,7 @@
             <label class="block text-zinc-300 font-medium mb-1">New Password</label>
             <div class="relative">
               <input type="password" id="auth-reset-new-password" placeholder="New secure password (8+ chars)" class="w-full px-3 py-2 pr-9 rounded-lg bg-surface-elevated border border-surface-border text-zinc-200 text-xs focus:outline-none focus:border-blue-500 font-mono">
-              <button type="button" onclick="togglePasswordVisibility('auth-reset-new-password', this)" class="absolute right-2.5 top-2.5 text-zinc-400 hover:text-zinc-200 text-xs" title="Toggle password visibility">👁</button>
+              <button type="button" onclick="togglePasswordVisibility('auth-reset-new-password', this)" class="absolute right-2.5 top-2.5 text-zinc-400 hover:text-zinc-200 text-xs" title="Toggle password visibility">Show</button>
             </div>
           </div>
           <button type="button" id="auth-btn-reset-confirm" onclick="handlePasswordResetConfirm()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition">
@@ -1614,7 +1630,7 @@
       <div id="auth-google-section" class="pt-3 border-t border-surface-border text-center space-y-2">
         <div class="relative flex items-center justify-center">
           <div class="border-t border-surface-border w-full"></div>
-          <span class="bg-surface-card px-2 text-[10px] text-zinc-500 uppercase font-mono tracking-wider absolute">Or</span>
+          <span class="bg-surface-card px-2 text-xs text-zinc-500 font-mono absolute">Or</span>
         </div>
         <button type="button" id="auth-btn-google" onclick="handleGoogleOAuth()" class="w-full py-2.5 rounded-lg bg-surface-elevated hover:bg-zinc-800 border border-surface-border text-zinc-200 text-xs font-medium flex items-center justify-center space-x-2 transition shadow-sm" title="Sign in with your Google account">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
@@ -1639,12 +1655,12 @@
 
   <!-- MODAL: My Saved Sessions (Multi-Tenant History) -->
   <div id="modal-user-sessions" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="user-sessions-title">
-    <div class="fixed inset-0 bg-black/75 backdrop-blur-sm" onclick="closeModal('modal-user-sessions')"></div>
-    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-2xl w-full p-6 space-y-4 shadow-2xl z-10 max-h-[85vh] flex flex-col">
+    <div class="fixed inset-0 bg-black/75" onclick="closeModal('modal-user-sessions')"></div>
+    <div class="relative bg-surface-card border border-surface-border rounded-xl max-w-2xl w-full p-6 space-y-4 z-10 max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between pb-3 border-b border-surface-border">
         <div>
           <h3 id="user-sessions-title" class="text-sm font-semibold text-white">My Isolated Cleaning Sessions</h3>
-          <p class="text-[11px] text-zinc-400 mt-0.5">Resume any of your active sessions or historical datasets.</p>
+          <p class="text-xs text-zinc-400 mt-0.5">Resume any of your active sessions or historical datasets.</p>
         </div>
         <button onclick="closeModal('modal-user-sessions')" class="text-zinc-400 hover:text-white text-xs">✕</button>
       </div>
@@ -1665,12 +1681,12 @@
 
   <!-- MODAL: Onboarding Quick Tour -->
   <div id="modal-onboarding" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="onboarding-modal-title">
-    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal('modal-onboarding')"></div>
-    <div class="relative bg-surface-card border border-surface-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+    <div class="fixed inset-0 bg-black/80" onclick="closeModal('modal-onboarding')"></div>
+    <div class="relative bg-surface-card border border-surface-border rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 z-10 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-surface-border">
         <div class="flex items-center space-x-2.5">
-          <div class="w-8 h-8 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-bold">
-            💡
+          <div class="w-8 h-8 rounded-lg bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center font-semibold">
+            <svg class="w-4 h-4 text-[#3b82f6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/></svg>
           </div>
           <div>
             <h3 id="onboarding-modal-title" class="text-base font-semibold text-white tracking-tight">How DataRefine Studio Works</h3>
@@ -1684,39 +1700,39 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
         <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border space-y-2">
           <div class="flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold">1</span>
+            <span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold">1</span>
             <h4 class="font-semibold text-zinc-100">Deep Ingestion & Profiling</h4>
           </div>
-          <p class="text-zinc-400 leading-relaxed text-[11px]">Upload CSVs or choose real-world benchmark datasets. DataRefine automatically detects delimiters, computes missing/duplicate rates, infers types, and calculates a Data Health Index.</p>
+          <p class="text-zinc-400 leading-relaxed text-xs">Upload CSVs or choose real-world benchmark datasets. DataRefine automatically detects delimiters, computes missing/duplicate rates, infers types, and calculates a Data Health Index.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border space-y-2">
           <div class="flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-[10px] font-bold">2</span>
+            <span class="w-5 h-5 rounded-full bg-purple-600 text-white flex items-center justify-center text-xs font-semibold">2</span>
             <h4 class="font-semibold text-zinc-100">Interactive Wrangling Studio</h4>
           </div>
-          <p class="text-zinc-400 leading-relaxed text-[11px]">OpenRefine-inspired tools: compute text/numeric facets, detect typos via phonetic clustering, transform cells with AST-sandboxed expressions, and reconcile entities against reference catalogs.</p>
+          <p class="text-zinc-400 leading-relaxed text-xs">OpenRefine-inspired tools: compute text/numeric facets, detect typos via phonetic clustering, transform cells with AST-sandboxed expressions, and reconcile entities against reference catalogs.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border space-y-2">
           <div class="flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px] font-bold">3</span>
+            <span class="w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-semibold">3</span>
             <h4 class="font-semibold text-zinc-100">Privacy-First AI Review</h4>
           </div>
-          <p class="text-zinc-400 leading-relaxed text-[11px]">The AI planner synthesizes a custom cleaning strategy under strict zero-raw-data privacy (only statistical schemas are evaluated). Operations are classified into Green, Yellow, and Red risk tiers.</p>
+          <p class="text-zinc-400 leading-relaxed text-xs">The AI planner synthesizes a custom cleaning strategy under strict zero-raw-data privacy (only statistical schemas are evaluated). Operations are classified into Green, Yellow, and Red risk tiers.</p>
         </div>
 
         <div class="p-4 rounded-xl bg-surface-elevated border border-surface-border space-y-2">
           <div class="flex items-center space-x-2">
-            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">4</span>
+            <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-semibold">4</span>
             <h4 class="font-semibold text-zinc-100">Deterministic Execution & Checkpoints</h4>
           </div>
-          <p class="text-zinc-400 leading-relaxed text-[11px]">Vectorized Python transformations execute with step-by-step checkpoints. Review changes in the side-by-side visual diff, undo/redo anytime, and export Cleaned CSV, JSON audit logs, standalone Python scripts, or JSON recipes.</p>
+          <p class="text-zinc-400 leading-relaxed text-xs">Vectorized Python transformations execute with step-by-step checkpoints. Review changes in the side-by-side visual diff, undo/redo anytime, and export Cleaned CSV, JSON audit logs, standalone Python scripts, or JSON recipes.</p>
         </div>
       </div>
 
       <div class="pt-3 border-t border-surface-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <span class="text-[11px] text-zinc-500 font-mono">No destructive operations run without explicit consent.</span>
+        <span class="text-xs text-zinc-500 font-mono">No destructive operations run without explicit consent.</span>
         <div class="flex items-center space-x-2">
           <button onclick="closeModal('modal-onboarding'); selectSampleByName('Messy_Employee_dataset.csv');" class="px-4 py-2 rounded-lg bg-surface-elevated hover:bg-zinc-800 border border-surface-border text-zinc-200 text-xs font-medium transition">
             Load Sample Dataset
@@ -1731,8 +1747,8 @@
 
   <!-- MODAL: In-App Destructive Action Confirmation (Replaces native browser confirm) -->
   <div id="modal-destructive-confirm" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="destructive-modal-title">
-    <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="closeDestructiveConfirmModal(false)"></div>
-    <div class="relative bg-surface-card border border-rose-900/60 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl z-10">
+    <div class="fixed inset-0 bg-black/80" onclick="closeDestructiveConfirmModal(false)"></div>
+    <div class="relative bg-surface-card border border-rose-900/60 rounded-2xl max-w-lg w-full p-6 space-y-4 z-10">
       <div class="flex items-center space-x-3 pb-3 border-b border-surface-border">
         <div class="w-10 h-10 rounded-xl bg-rose-950/40 border border-rose-800/60 text-rose-400 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1741,7 +1757,7 @@
         </div>
         <div>
           <h3 id="destructive-modal-title" class="text-sm font-semibold text-rose-300 tracking-tight">Confirm Destructive (RED) Operations</h3>
-          <p class="text-[11px] text-zinc-400 mt-0.5">These operations will permanently discard columns or rows.</p>
+          <p class="text-xs text-zinc-400 mt-0.5">These operations will permanently discard columns or rows.</p>
         </div>
       </div>
 
@@ -1749,8 +1765,8 @@
         <p class="text-zinc-300 leading-relaxed">
           The following potentially destructive operations are approved in your cleaning plan:
         </p>
-        <div id="destructive-actions-summary-list" class="p-3 rounded-lg bg-surface-elevated border border-surface-border max-h-40 overflow-y-auto font-mono text-[11px] text-rose-300 space-y-1"></div>
-        <p class="text-[11px] text-zinc-400 pt-1">
+        <div id="destructive-actions-summary-list" class="p-3 rounded-lg bg-surface-elevated border border-surface-border max-h-40 overflow-y-auto font-mono text-xs text-rose-300 space-y-1"></div>
+        <p class="text-xs text-zinc-400 pt-1">
           <span class="text-emerald-400 font-medium">✓ Safe Guardrail:</span> Stepwise checkpoints will be created before execution, allowing you to Undo or Rollback if needed.
         </p>
       </div>
@@ -1937,7 +1953,7 @@
     function showToast(message, isError = false) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
-      toast.className = `fixed top-4 right-4 z-50 px-4 py-2.5 rounded-lg shadow-xl text-xs font-medium transition-all duration-200 transform translate-y-0 opacity-100 flex items-center space-x-2.5 pointer-events-auto border ${
+      toast.className = `fixed top-4 right-4 z-50 px-4 py-2.5 rounded-lg text-xs font-medium transition-colors duration-200 transform translate-y-0 opacity-100 flex items-center space-x-2.5 pointer-events-auto border ${
         isError ? 'bg-rose-950 text-rose-200 border-rose-800' : 'bg-surface-card text-emerald-400 border-emerald-800/60'
       }`;
       setTimeout(() => {
@@ -2001,11 +2017,11 @@
       if (!input) return;
       if (input.type === 'password') {
         input.type = 'text';
-        btn.textContent = '🔒';
+        btn.textContent = 'Hide';
         btn.title = 'Hide password';
       } else {
         input.type = 'password';
-        btn.textContent = '👁';
+        btn.textContent = 'Show';
         btn.title = 'Show password';
       }
     }
@@ -2383,7 +2399,7 @@
           row.innerHTML = `
             <div class="space-y-0.5">
               <div class="font-medium text-zinc-200">${baseName}</div>
-              <div class="text-[11px] text-zinc-500 font-mono">ID: ${escapeHtml(s.session_id.substring(0, 12))}... • ${escapeHtml(dt)} • ${s.current_step || 0} steps</div>
+              <div class="text-xs text-zinc-500 font-mono">ID: ${escapeHtml(s.session_id.substring(0, 12))}... • ${escapeHtml(dt)} • ${s.current_step || 0} steps</div>
             </div>
             <button onclick="resumeUserSession('${escapeHtml(s.session_id)}')" class="px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white text-xs font-medium transition">
               Resume
@@ -2432,17 +2448,17 @@
         if (s === step) {
           sec.classList.remove('hidden');
           btn.className = 'flex items-center space-x-2 text-xs font-medium py-1.5 px-3 rounded-lg transition text-white bg-surface-card border border-surface-border shadow-sm shrink-0 whitespace-nowrap';
-          num.className = 'w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-bold';
+          num.className = 'w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-semibold';
           num.textContent = s;
         } else if (s < step) {
           sec.classList.add('hidden');
           btn.className = 'flex items-center space-x-2 text-xs font-medium py-1.5 px-3 rounded-lg transition text-emerald-400 hover:text-emerald-300 hover:bg-surface-card border border-emerald-900/30 shrink-0 whitespace-nowrap';
-          num.className = 'w-4 h-4 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-600/40 flex items-center justify-center text-[10px] font-bold';
+          num.className = 'w-4 h-4 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-600/40 flex items-center justify-center text-xs font-semibold';
           num.textContent = '✓';
         } else {
           sec.classList.add('hidden');
           btn.className = 'flex items-center space-x-2 text-xs font-medium py-1.5 px-3 rounded-lg transition text-zinc-400 hover:text-zinc-200 hover:bg-surface-card border border-transparent shrink-0 whitespace-nowrap';
-          num.className = 'w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-[10px] font-bold';
+          num.className = 'w-4 h-4 rounded-full bg-surface-elevated text-zinc-400 flex items-center justify-center text-xs font-semibold';
           num.textContent = s;
         }
       });
@@ -2661,13 +2677,13 @@
         document.getElementById('profile-health-score').textContent = `${healthScore}%`;
         const healthBadge = document.getElementById('profile-health-badge');
         if (healthScore >= 90) {
-          healthBadge.className = 'w-9 h-9 rounded-full bg-emerald-950/40 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xs font-bold font-mono';
+          healthBadge.className = 'w-9 h-9 rounded-full bg-emerald-950/40 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xs font-semibold font-mono';
           healthBadge.textContent = 'A';
         } else if (healthScore >= 75) {
-          healthBadge.className = 'w-9 h-9 rounded-full bg-blue-950/40 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-bold font-mono';
+          healthBadge.className = 'w-9 h-9 rounded-full bg-blue-950/40 border border-blue-500/40 text-blue-400 flex items-center justify-center text-xs font-semibold font-mono';
           healthBadge.textContent = 'B';
         } else {
-          healthBadge.className = 'w-9 h-9 rounded-full bg-amber-950/40 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs font-bold font-mono';
+          healthBadge.className = 'w-9 h-9 rounded-full bg-amber-950/40 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs font-semibold font-mono';
           healthBadge.textContent = 'C';
         }
 
@@ -2687,7 +2703,7 @@
         });
         Object.entries(dtypeCounts).forEach(([t, cnt]) => {
           const chip = document.createElement('span');
-          chip.className = 'px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-300 font-mono text-[10px]';
+          chip.className = 'px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-300 font-mono text-xs';
           chip.textContent = `${cnt} ${t}`;
           dtypesWrap.appendChild(chip);
         });
@@ -2733,10 +2749,10 @@
         const item = document.createElement('div');
         item.className = 'p-3 rounded-lg bg-surface-elevated border border-surface-border text-zinc-300 flex items-start space-x-2';
         item.innerHTML = `
-          <span class="text-amber-400 font-mono">⚠️</span>
+          <svg class="w-4 h-4 text-[#eab308] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
           <div>
             <strong class="text-white block font-medium">Missing Cells Detected</strong>
-            <span class="text-zinc-400 text-[11px]">${summary.total_missing_cells.toLocaleString()} empty cells (${(summary.missing_cells_percentage || 0).toFixed(1)}% missingness rate).</span>
+            <span class="text-zinc-400 text-xs">${summary.total_missing_cells.toLocaleString()} empty cells (${(summary.missing_cells_percentage || 0).toFixed(1)}% missingness rate).</span>
           </div>
         `;
         list.appendChild(item);
@@ -2747,10 +2763,10 @@
         const item = document.createElement('div');
         item.className = 'p-3 rounded-lg bg-surface-elevated border border-surface-border text-zinc-300 flex items-start space-x-2';
         item.innerHTML = `
-          <span class="text-amber-400 font-mono">⚠️</span>
+          <svg class="w-4 h-4 text-[#eab308] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
           <div>
             <strong class="text-white block font-medium">Duplicate Rows Identified</strong>
-            <span class="text-zinc-400 text-[11px]">${summary.duplicate_rows.toLocaleString()} exact duplicate rows found in dataset.</span>
+            <span class="text-zinc-400 text-xs">${summary.duplicate_rows.toLocaleString()} exact duplicate rows found in dataset.</span>
           </div>
         `;
         list.appendChild(item);
@@ -2762,10 +2778,10 @@
           const item = document.createElement('div');
           item.className = 'p-3 rounded-lg bg-surface-elevated border border-surface-border text-zinc-300 flex items-start space-x-2';
           item.innerHTML = `
-            <span class="text-blue-400 font-mono">ℹ️</span>
+            <svg class="w-4 h-4 text-[#3b82f6] shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
             <div>
               <strong class="text-white block font-medium font-mono">${escapeHtml(c.name)}</strong>
-              <span class="text-zinc-400 text-[11px]">${escapeHtml(c.semantic_hints.join(' · '))}</span>
+              <span class="text-zinc-400 text-xs">${escapeHtml(c.semantic_hints.join(' · '))}</span>
             </div>
           `;
           list.appendChild(item);
@@ -2774,29 +2790,35 @@
 
       const badge = document.getElementById('issues-detected-badge');
       if (count > 0) {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30';
+        badge.className = 'text-xs px-2.5 py-0.5 rounded font-mono bg-amber-500/10 text-amber-400 border border-amber-500/30';
         badge.textContent = `${count} Observations Detected`;
       } else {
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
+        badge.className = 'text-xs px-2.5 py-0.5 rounded font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
         badge.textContent = 'Quality Convergence Verified';
       }
     }
 
     function renderPreviewTable(rows, cols) {
       const thead = document.getElementById('preview-table-header');
-      thead.innerHTML = '<th class="px-3 py-2 w-10 text-zinc-500 font-normal">#</th>';
+      thead.innerHTML = '';
+      const headRow = document.createElement('tr');
+      const idxTh = document.createElement('th');
+      idxTh.className = 'px-3 py-2 w-10 text-[#85858b] font-normal tabular-nums';
+      idxTh.textContent = '#';
+      headRow.appendChild(idxTh);
       cols.forEach(col => {
         const th = document.createElement('th');
-        th.className = 'px-3 py-2 whitespace-nowrap cursor-pointer hover:text-blue-400 transition font-normal';
+        th.className = 'px-3 py-2 whitespace-nowrap cursor-pointer hover:text-blue-400 transition-colors font-normal';
         th.onclick = () => openColumnDetailModal(col.name);
         th.innerHTML = `
           <div class="flex items-center space-x-1.5">
             <span class="font-medium text-zinc-200">${escapeHtml(col.name)}</span>
-            <span class="text-[9px] px-1.5 py-0.2 rounded bg-surface-card border border-surface-border text-zinc-400 font-mono">${escapeHtml(col.dtype)}</span>
+            <span class="text-xs px-1.5 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-400 font-mono">${escapeHtml(col.dtype)}</span>
           </div>
         `;
-        thead.appendChild(th);
+        headRow.appendChild(th);
       });
+      thead.appendChild(headRow);
 
       const tbody = document.getElementById('preview-table-body');
       tbody.innerHTML = '';
@@ -3035,28 +3057,28 @@
           <div class="space-y-2 flex-1 text-xs">
             <div class="flex items-center space-x-2 flex-wrap gap-y-1">
               <span class="font-mono font-semibold text-white">${escapeHtml(formatActionName(act.action))}</span>
-              ${act.column ? `<span class="px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-200 font-mono text-[11px]">${escapeHtml(act.column)}</span>` : '<span class="px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-400 font-mono text-[10px]">Dataset-wide</span>'}
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono ${riskBadgeClass}">${escapeHtml(riskTitle)}</span>
+              ${act.column ? `<span class="px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-200 font-mono text-xs">${escapeHtml(act.column)}</span>` : '<span class="px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-400 font-mono text-xs">Dataset-wide</span>'}
+              <span class="px-2 py-0.5 rounded text-xs font-mono ${riskBadgeClass}">${escapeHtml(riskTitle)}</span>
             </div>
             
             <p class="text-zinc-300 text-xs leading-relaxed">${escapeHtml(act.reasoning)}</p>
 
             ${act.warning ? `
-              <div class="p-2 rounded bg-rose-950/20 border border-rose-900/40 text-rose-300 text-[11px] flex items-start space-x-1.5">
+              <div class="p-2 rounded bg-rose-950/20 border border-rose-900/40 text-rose-300 text-xs flex items-start space-x-1.5">
                 <span class="font-semibold shrink-0">Warning:</span>
                 <span>${escapeHtml(act.warning)}</span>
               </div>
             ` : ''}
 
             ${act.expected_impact ? `
-              <div class="text-[11px] text-zinc-400 flex items-center space-x-1.5">
+              <div class="text-xs text-zinc-400 flex items-center space-x-1.5">
                 <span class="text-zinc-500 font-medium">Expected Impact:</span>
                 <span class="text-zinc-300">${escapeHtml(act.expected_impact)}</span>
               </div>
             ` : ''}
 
             ${paramsStr ? `
-              <div class="pt-0.5 text-[10px] font-mono text-zinc-400 flex items-center space-x-1.5 flex-wrap gap-y-1">
+              <div class="pt-0.5 text-xs font-mono text-zinc-400 flex items-center space-x-1.5 flex-wrap gap-y-1">
                 <span class="text-zinc-500">Parameters:</span>
                 ${paramsStr}
               </div>
@@ -3348,7 +3370,7 @@
           execStatus === 'partially_completed' ? 'Partially Completed' :
           execStatus === 'failed' ? 'Execution Failed' : 'Verified Completed'
         );
-        statusBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full ' + (
+        statusBadge.className = 'text-xs font-mono px-2 py-0.5 rounded-full ' + (
           execStatus === 'no_operations_selected' ? 'bg-zinc-800/60 text-zinc-400 border border-zinc-700' :
           execStatus === 'completed_no_changes' ? 'bg-amber-950/40 text-amber-400 border border-amber-800/40' :
           execStatus === 'partially_completed' ? 'bg-amber-950/40 text-amber-400 border border-amber-800/40' :
@@ -3387,7 +3409,7 @@
       timeline.innerHTML = '';
       (data.checkpoints || []).forEach(cp => {
         const pill = document.createElement('span');
-        pill.className = 'px-2.5 py-1 rounded-md text-[10px] bg-surface-elevated border border-surface-border text-zinc-300 font-mono whitespace-nowrap shadow-sm';
+        pill.className = 'px-2.5 py-1 rounded-md text-xs bg-surface-elevated border border-surface-border text-zinc-300 font-mono whitespace-nowrap shadow-sm';
         const label = cp.step === 0 
           ? 'Step 0: Initial Dataset' 
           : `Step ${cp.step}: ${cp.description || cp.action_name || formatActionName(cp.action) || 'Clean Step'}`;
@@ -3435,16 +3457,16 @@
           const categoryName = iss.category || (isOutlier ? 'Statistical Outliers' : (isMissing ? 'Missing Values' : 'Quality Observation'));
 
           let badgeColor = 'bg-blue-950/30 text-blue-400 border border-blue-900/30';
-          let statusBadge = '<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-950/30 text-blue-400 border border-blue-800/40">In Review</span>';
+          let statusBadge = '<span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-950/30 text-blue-400 border border-blue-800/40">In Review</span>';
           let countLabel = 'Affected';
 
           if (isOutlier) {
             badgeColor = 'bg-amber-950/30 text-amber-400 border border-amber-900/40';
-            statusBadge = '<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/30 text-amber-400 border border-amber-800/40">Preserved Outlier</span>';
+            statusBadge = '<span class="text-xs font-mono px-2 py-0.5 rounded bg-amber-950/30 text-amber-400 border border-amber-800/40">Preserved Outlier</span>';
             countLabel = 'Outliers';
           } else if (isMissing) {
             badgeColor = 'bg-rose-950/30 text-rose-400 border border-rose-900/40';
-            statusBadge = '<span class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950/30 text-rose-400 border border-rose-800/40">Unresolved Missing</span>';
+            statusBadge = '<span class="text-xs font-mono px-2 py-0.5 rounded bg-rose-950/30 text-rose-400 border border-rose-800/40">Unresolved Missing</span>';
             countLabel = 'Missing';
           }
 
@@ -3455,19 +3477,19 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center space-x-2">
                 <span class="font-mono font-semibold text-white">${escapeHtml(colName)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded bg-surface-card text-zinc-300 font-mono border border-surface-border">${escapeHtml(dtype)}</span>
-                <span class="text-[10px] px-1.5 py-0.5 rounded ${badgeColor} font-mono">${escapeHtml(categoryName)}</span>
+                <span class="text-xs px-1.5 py-0.5 rounded bg-surface-card text-zinc-300 font-mono border border-surface-border">${escapeHtml(dtype)}</span>
+                <span class="text-xs px-1.5 py-0.5 rounded ${badgeColor} font-mono">${escapeHtml(categoryName)}</span>
               </div>
               ${statusBadge}
             </div>
-            <div class="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-surface-border/50 text-zinc-400 font-mono">
+            <div class="grid grid-cols-3 gap-2 text-xs pt-1 border-t border-surface-border/50 text-zinc-400 font-mono">
               <div>${countLabel}: <span class="text-white">${count.toLocaleString()}</span></div>
               <div>Share: <span class="text-white">${pct}%</span></div>
               <div>Total: <span class="text-white">${total.toLocaleString()}</span></div>
             </div>
-            <p class="text-[11px] text-zinc-300 leading-relaxed">${escapeHtml(explanation)}</p>
-            <div class="text-[10px] text-zinc-400 bg-surface-card p-2 rounded border border-surface-border">
-              <span class="text-zinc-500 font-medium uppercase text-[9px] block">Remediation Policy:</span>
+            <p class="text-xs text-zinc-300 leading-relaxed">${escapeHtml(explanation)}</p>
+            <div class="text-xs text-zinc-400 bg-surface-card p-2 rounded border border-surface-border">
+              <span class="text-zinc-500 font-medium text-xs block">Remediation Policy:</span>
               ${escapeHtml(remediation)}
             </div>
           `;
@@ -3752,10 +3774,10 @@
         const view = document.getElementById(`tab-view-${t}`);
         if (!btn || !view) return;
         if (t === tab) {
-          btn.className = 'px-3.5 py-1.5 rounded-lg bg-surface-card text-blue-400 border border-surface-border font-semibold flex items-center space-x-1.5 transition shadow-sm shrink-0 whitespace-nowrap';
+          btn.className = 'px-2.5 py-1.5 rounded-lg bg-surface-card text-[#ededed] border border-surface-border font-medium flex items-center space-x-1.5 transition-colors shrink-0 whitespace-nowrap';
           view.classList.remove('hidden');
         } else {
-          btn.className = 'px-3.5 py-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-surface-card flex items-center space-x-1.5 transition border border-transparent shrink-0 whitespace-nowrap';
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-[#a1a1a6] hover:text-[#ededed] hover:bg-surface-card flex items-center space-x-1.5 transition-colors border border-transparent shrink-0 whitespace-nowrap';
           view.classList.add('hidden');
         }
       });
@@ -3859,7 +3881,7 @@
               <input type="checkbox" ${isSelected ? 'checked' : ''} class="w-3.5 h-3.5 rounded text-blue-600 bg-surface-elevated border-zinc-700 pointer-events-none">
               <span class="truncate max-w-[180px] font-mono">${escapeHtml(ch.value)}</span>
             </div>
-            <span class="text-[11px] text-zinc-500 font-mono">${ch.count} (${pct}%)</span>
+            <span class="text-xs text-zinc-500 font-mono">${ch.count} (${pct}%)</span>
           `;
           list.appendChild(item);
         });
@@ -3875,7 +3897,7 @@
           const row = document.createElement('div');
           row.className = 'space-y-1';
           row.innerHTML = `
-            <div class="flex justify-between text-[10px] text-zinc-400 font-mono">
+            <div class="flex justify-between text-xs text-zinc-400 font-mono">
               <span>${escapeHtml(b.label)}</span>
               <span>${b.count}</span>
             </div>
@@ -4110,7 +4132,7 @@
           const valStr = typeof v === 'object' ? v.value : v;
           const countNum = typeof v === 'object' && v.count !== undefined ? v.count : '';
           return `
-            <span class="px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-200 font-mono text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-surface-card border border-surface-border text-zinc-200 font-mono text-xs">
               ${escapeHtml(String(valStr))} ${countNum !== '' ? `<span class="text-zinc-500">(${countNum})</span>` : ''}
             </span>
           `;
@@ -4120,8 +4142,8 @@
         const isHighConf = conf >= 0.8;
         const confPct = Math.round(conf * 100);
         const confBadge = isHighConf
-          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-950/40 text-emerald-400 border border-emerald-800/40">${confPct}% match</span>`
-          : `<span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-950/40 text-amber-400 border border-amber-800/40">${confPct}% match (Review)</span>`;
+          ? `<span class="px-1.5 py-0.5 rounded text-xs font-mono bg-emerald-950/40 text-emerald-400 border border-emerald-800/40">${confPct}% match</span>`
+          : `<span class="px-1.5 py-0.5 rounded text-xs font-mono bg-amber-950/40 text-amber-400 border border-amber-800/40">${confPct}% match (Review)</span>`;
 
         card.innerHTML = `
           <div class="flex items-center justify-between">
@@ -4129,10 +4151,10 @@
               <input type="checkbox" id="cluster-chk-${idx}" ${isHighConf ? 'checked' : ''} class="cluster-chk w-4 h-4 rounded text-blue-600 bg-surface-card border-zinc-700">
               <span class="font-semibold text-white">Cluster #${idx + 1}</span>
               ${confBadge}
-              <span class="text-[10px] text-zinc-500 font-mono">(${clusterSize} variants · ${cl.total_rows || 0} rows)</span>
+              <span class="text-xs text-zinc-500 font-mono">(${clusterSize} variants · ${cl.total_rows || 0} rows)</span>
             </div>
             <div class="flex items-center space-x-1.5">
-              <span class="text-[11px] text-zinc-400">Canonical:</span>
+              <span class="text-xs text-zinc-400">Canonical:</span>
               <input type="text" id="cluster-canon-${idx}" value="${escapeHtml(cl.canonical || cl.proposed_canonical || '')}" class="px-2 py-0.5 rounded bg-surface-card border border-surface-border text-xs text-emerald-400 font-mono font-medium focus:border-blue-500 focus:outline-none">
             </div>
           </div>
@@ -4263,14 +4285,14 @@
             <td class="px-3 py-1.5 text-zinc-500">${r.row_index}</td>
             <td class="px-3 py-1.5 text-zinc-300">${escapeHtml(String(r.original !== null ? r.original : 'null'))}</td>
             <td class="px-3 py-1.5 ${statusClass} font-semibold">${escapeHtml(String(r.transformed !== null ? r.transformed : 'null'))}</td>
-            <td class="px-3 py-1.5 text-[10px]"><span class="px-1.5 py-0.5 rounded bg-surface-elevated border border-surface-border ${statusClass}">${r.status}</span></td>
+            <td class="px-3 py-1.5 text-xs"><span class="px-1.5 py-0.5 rounded bg-surface-elevated border border-surface-border ${statusClass}">${r.status}</span></td>
           `;
           tbody.appendChild(tr);
         });
       } catch (err) {
         tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-rose-400 text-xs space-y-1">
           <div><strong class="font-semibold text-rose-300">Expression Error:</strong> ${escapeHtml(err.message)}</div>
-          <p class="text-zinc-400 text-[11px] pt-1">
+          <p class="text-zinc-400 text-xs pt-1">
             <strong>Hint: Supported functions:</strong> <code>value.trim()</code>, <code>value.toUppercase()</code>, <code>value.toLowercase()</code>, <code>value.split('...')[0]</code>, or <code>if(test, then, else)</code>.
           </p>
         </td></tr>`;
@@ -4382,7 +4404,7 @@
         if (cand.alternatives && cand.alternatives.length > 0) {
           const options = cand.alternatives.map(a => `<option value="${escapeHtml(a.canonical || a.name)}">${escapeHtml(a.canonical || a.name)} (${Math.round((a.score || 0)*100)}%)</option>`).join('');
           altsHtml = `
-            <select onchange="document.getElementById('rec-val-${idx}').value = this.value" class="mt-1 px-1.5 py-0.5 rounded bg-surface-card border border-surface-border text-[10px] text-zinc-400 font-mono focus:outline-none">
+            <select onchange="document.getElementById('rec-val-${idx}').value = this.value" class="mt-1 px-1.5 py-0.5 rounded bg-surface-card border border-surface-border text-xs text-zinc-400 font-mono focus:outline-none">
               <option value="${escapeHtml(canonVal)}">Suggested: ${escapeHtml(canonVal)}</option>
               ${options}
             </select>
@@ -4663,23 +4685,23 @@
         if (previewSpan) previewSpan.textContent = savedKeyPreview;
         if (keyBadge) {
           keyBadge.textContent = 'Personal Key Active';
-          keyBadge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded text-emerald-400 border border-emerald-500/30 bg-emerald-500/10';
+          keyBadge.className = 'text-xs font-mono px-1.5 py-0.5 rounded text-emerald-400 border border-emerald-500/30 bg-emerald-500/10';
         }
       } else {
         if (savedBox) savedBox.classList.add('hidden');
         if (keyBadge) {
           if (provider === 'gemini') {
             keyBadge.textContent = 'Server Key Active';
-            keyBadge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded text-emerald-400 border border-emerald-500/30 bg-emerald-500/10';
+            keyBadge.className = 'text-xs font-mono px-1.5 py-0.5 rounded text-emerald-400 border border-emerald-500/30 bg-emerald-500/10';
           } else if (provider === 'anthropic' || provider === 'openai') {
             keyBadge.textContent = 'Personal Key Required';
-            keyBadge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded text-amber-400 border border-amber-500/30 bg-amber-500/10';
+            keyBadge.className = 'text-xs font-mono px-1.5 py-0.5 rounded text-amber-400 border border-amber-500/30 bg-amber-500/10';
           } else if (provider === 'ollama') {
             keyBadge.textContent = 'Local Endpoint';
-            keyBadge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded text-sky-400 border border-sky-500/30 bg-sky-500/10';
+            keyBadge.className = 'text-xs font-mono px-1.5 py-0.5 rounded text-sky-400 border border-sky-500/30 bg-sky-500/10';
           } else {
             keyBadge.textContent = 'Local Mock';
-            keyBadge.className = 'text-[10px] font-mono px-1.5 py-0.5 rounded text-zinc-400 border border-zinc-500/30 bg-zinc-500/10';
+            keyBadge.className = 'text-xs font-mono px-1.5 py-0.5 rounded text-zinc-400 border border-zinc-500/30 bg-zinc-500/10';
           }
         }
       }
